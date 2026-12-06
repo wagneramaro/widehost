@@ -1,0 +1,357 @@
+---
+---
+
+<section class="secao atalhos escuro" id="comece">
+  <div class="container">
+    <div class="atalhos-topo" data-revelar>
+      <div>
+        <span class="olho">Por onde começar</span>
+        <h2 class="titulo-secao">O que você quer colocar no ar hoje?</h2>
+      </div>
+      <div class="nav-setas">
+        <button type="button" class="seta-nav" data-dir="-1" aria-label="Anterior">←</button>
+        <button type="button" class="seta-nav" data-dir="1" aria-label="Próximo">→</button>
+      </div>
+    </div>
+
+    <ul class="trilho" data-revelar>
+      <li>
+        <a href="/hospedagem-de-sites/" class="atalho-card">
+          <div class="atalho-preview b1">
+            <div class="mini-browser">
+              <span class="mini-url">seusite.com.br</span>
+              <span class="mini-pill">No ar</span>
+            </div>
+          </div>
+          <span class="atalho-tag">Hospedagem de sites</span>
+          <h3>Seu site no ar, do seu jeito</h3>
+          <span class="atalho-preco">A partir de R$ 29,90/mês →</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/hospedagem-wordpress/" class="atalho-card">
+          <div class="atalho-preview b2">
+            <div class="mini-badges">
+              <span>WordPress</span>
+              <span>WP Rocket</span>
+              <span>Elementor PRO</span>
+            </div>
+          </div>
+          <span class="atalho-tag">Hospedagem WordPress</span>
+          <h3>WordPress pronto, com plugins premium</h3>
+          <span class="atalho-preco">A partir de R$ 29,90/mês →</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/sites-com-ia/" class="atalho-card">
+          <div class="atalho-preview b3">
+            <div class="mini-badges">
+              <span>Claude</span>
+              <span>ChatGPT</span>
+              <span>Lovable</span>
+              <span>Node.js</span>
+            </div>
+          </div>
+          <span class="atalho-tag">Sites feitos com IA</span>
+          <h3>Criou no Claude ou ChatGPT? Publique aqui</h3>
+          <span class="atalho-preco">Passo a passo para cada caso →</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/email-profissional/" class="atalho-card">
+          <div class="atalho-preview b1">
+            <div class="mini-mail">
+              <div><b>C</b> <span>Cliente — Orçamento aprovado</span></div>
+              <div><b>F</b> <span>Fornecedor — Nota fiscal enviada</span></div>
+            </div>
+          </div>
+          <span class="atalho-tag">E-mail profissional</span>
+          <h3>E-mail com o nome da sua empresa</h3>
+          <span class="atalho-preco">A partir de R$ 24,90/mês →</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/registrar-dominio/" class="atalho-card">
+          <div class="atalho-preview b2">
+            <div class="mini-dominio">
+              <span>suaempresa<strong>.com</strong></span>
+              <em>Disponível</em>
+            </div>
+          </div>
+          <span class="atalho-tag">Domínio</span>
+          <h3>O endereço do seu negócio na internet</h3>
+          <span class="atalho-preco">.com por R$ 94,90/ano →</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="/vps-n8n/" class="atalho-card">
+          <div class="atalho-preview b3">
+            <div class="mini-term">
+              <code>$ n8n start</code>
+              <span class="ok">✓ Servidor no ar</span>
+              <span class="ok">✓ Automações rodando</span>
+            </div>
+          </div>
+          <span class="atalho-tag">VPS para n8n</span>
+          <h3>Suas automações rodando o dia todo</h3>
+          <span class="atalho-preco">A partir de R$ 89/mês →</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="clientes-faixa" data-revelar>
+      <p>Infoprodutores, agências, e-commerces e empresas que confiam na infraestrutura Wide Host</p>
+      <div class="clientes-nomes">
+        <span>Lançamentos Digitais</span>
+        <span>Agências WordPress</span>
+        <span>Lojas WooCommerce</span>
+        <span>Startups &amp; SaaS</span>
+        <span>Automações n8n</span>
+        <span>Portais de Conteúdo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll('.atalhos').forEach((sec) => {
+    const trilho = sec.querySelector('.trilho');
+    if (!trilho) return;
+    sec.querySelectorAll('.seta-nav').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = trilho.querySelector('li');
+        const step = card ? card.getBoundingClientRect().width + 18 : 320;
+        trilho.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+      });
+    });
+  });
+</script>
+
+<style>
+  .atalhos {
+    background: radial-gradient(ellipse 60% 50% at 15% 0%, #43c9d41a, transparent 60%), var(--noite);
+    overflow: hidden;
+  }
+  .atalhos-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .nav-setas {
+    display: flex;
+    gap: 10px;
+  }
+  .seta-nav {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #ffffff24;
+    background: #ffffff0a;
+    color: var(--branco);
+    font-size: 1.1rem;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .seta-nav:hover {
+    background: var(--ciano);
+    color: var(--noite);
+    border-color: var(--ciano);
+  }
+
+  .trilho {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+    padding-bottom: 10px;
+  }
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .trilho li {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+  .atalho-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff08;
+    border: 1px solid #ffffff16;
+    border-radius: 22px;
+    padding: 16px;
+    transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+  }
+  .atalho-card:hover {
+    transform: translateY(-4px);
+    border-color: #43c9d466;
+    background: #ffffff0e;
+  }
+  .atalho-preview {
+    height: 132px;
+    border-radius: 15px;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+  }
+  .b1 {
+    background: linear-gradient(145deg, #3fb4da2e, #1a2533);
+  }
+  .b2 {
+    background: linear-gradient(145deg, #5fa8dc24, #1a2533);
+  }
+  .b3 {
+    background: linear-gradient(145deg, #1d6c9045, #0e1621);
+  }
+
+  .mini-browser {
+    width: 100%;
+    background: #0e1621cc;
+    border: 1px solid #ffffff1f;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+  .mini-pill {
+    background: #22c55e29;
+    color: #4ade80;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .mini-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+  }
+  .mini-badges span {
+    background: #ffffff14;
+    border: 1px solid #ffffff24;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .mini-mail {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+    font-size: 0.76rem;
+  }
+  .mini-mail div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #0e1621cc;
+    border: 1px solid #ffffff1a;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+  .mini-mail b {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ciano);
+    color: var(--noite);
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    flex: none;
+  }
+  .mini-dominio {
+    width: 100%;
+    background: #0e1621cc;
+    border: 1px solid #ffffff24;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+  .mini-dominio strong {
+    color: var(--ciano);
+  }
+  .mini-dominio em {
+    font-style: normal;
+    color: #4ade80;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .mini-term {
+    width: 100%;
+    background: #0a1119;
+    border: 1px solid #ffffff1f;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    display: grid;
+    gap: 4px;
+  }
+  .mini-term .ok {
+    color: #4ade80;
+  }
+
+  .atalho-tag {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ciano);
+    font-weight: 700;
+  }
+  .atalho-card h3 {
+    font-size: 1.12rem;
+    margin: 8px 0 14px;
+    flex: 1;
+    color: var(--branco);
+  }
+  .atalho-preco {
+    font-size: 0.86rem;
+    color: #ffffffb8;
+    font-weight: 600;
+  }
+
+  .clientes-faixa {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid #ffffff14;
+    text-align: center;
+  }
+  .clientes-faixa p {
+    font-size: 0.9rem;
+    color: #ffffff85;
+    margin-bottom: 22px;
+  }
+  .clientes-nomes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .clientes-nomes span {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid #ffffff18;
+    background: #ffffff08;
+    color: #ffffffc8;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+</style>

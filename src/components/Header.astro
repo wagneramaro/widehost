@@ -1,0 +1,921 @@
+---
+import { SITE } from '../data/site';
+---
+
+<div class="aviso" data-aviso>
+  <p>
+    <span class="tag">Grátis</span>
+    <span class="longo">Migramos seu site para a Wide Host em até 24 horas, sem tirar nada do ar.</span>
+    <span class="curto">Migração grátis em até 24 horas</span>
+    <a href="/migracao/">Quero migrar →</a>
+  </p>
+  <button type="button" data-fechar-aviso aria-label="Fechar aviso">×</button>
+</div>
+
+<header class="topo" data-topo>
+  <div class="pilula">
+    <a href="/" class="marca" aria-label="Wide Host — Página inicial">
+      <img src="/img/logo-widehost.svg" alt="Wide Host" width="172" height="35" />
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <ul class="menu-lista">
+        <!-- Hospedagem -->
+        <li class="menu-item" data-menu-item>
+          <button type="button" class="gatilho" data-gatilho aria-expanded="false">
+            Hospedagem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="painel">
+            <div class="painel-colunas">
+              <div class="coluna">
+                <p class="coluna-titulo">Hospedagem</p>
+                <ul>
+                  <li>
+                    <a href="/hospedagem-wordpress/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M5.5 9.5 9 19l3-8.5 3 8.5 3.5-9.5"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Hospedagem WordPress</strong>
+                        <span>WordPress instalado, com WP Rocket e LiteSpeed.</span>
+                        <em>a partir de R$ 29,90/mês</em>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/hospedagem-de-sites/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Hospedagem de sites NVMe</strong>
+                        <span>Discos NVMe e cPanel para o seu site.</span>
+                        <em>a partir de R$ 29,90/mês</em>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/hospedagem-alto-trafego/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Alto tráfego e lançamentos</strong>
+                        <span>Aguenta picos de acesso sem travar.</span>
+                        <em>a partir de R$ 249,90/mês</em>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="coluna">
+                <p class="coluna-titulo">IA &amp; Servidores</p>
+                <ul>
+                  <li>
+                    <a href="/sites-com-ia/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.5-6.5-2.1 2.1M7.6 16.4l-2.1 2.1m0-13 2.1 2.1m8.8 8.8 2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Sites e apps feitos com IA <span class="etiqueta">Novo</span></strong>
+                        <span>Claude, ChatGPT, Lovable e Node.js no ar.</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/vps-n8n/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>VPS para n8n</strong>
+                        <span>n8n pré-instalado e pronto para rodar.</span>
+                        <em>a partir de R$ 89,00/mês</em>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <a href="/migracao/" class="destaque">
+              <span class="destaque-rotulo">Migração grátis</span>
+              <strong>Traga seu site para a Wide Host</strong>
+              <span class="destaque-texto">Nossa equipe migra tudo em até 24 horas, sem tirar o seu site do ar.</span>
+              <span class="destaque-acao">Quero migrar <span>→</span></span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Serviços -->
+        <li class="menu-item" data-menu-item>
+          <button type="button" class="gatilho" data-gatilho aria-expanded="false">
+            Serviços
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="painel">
+            <div class="painel-colunas">
+              <div class="coluna">
+                <p class="coluna-titulo">Para o seu site</p>
+                <ul>
+                  <li>
+                    <a href="/registrar-dominio/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Registrar domínio</strong>
+                        <span>O .com do seu negócio por R$ 94,90/ano.</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/certificado-ssl/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Certificado SSL</strong>
+                        <span>Cadeado de segurança e HTTPS no seu site.</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="coluna">
+                <p class="coluna-titulo">Para a sua empresa</p>
+                <ul>
+                  <li>
+                    <a href="/email-profissional/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>E-mail profissional</strong>
+                        <span>Contas @suaempresa.com.br.</span>
+                        <em>a partir de R$ 24,90/mês</em>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/migracao/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Migração grátis</strong>
+                        <span>A gente leva seu site, você só aprova.</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <a href="/#planos" class="destaque">
+              <span class="destaque-rotulo">Plano anual</span>
+              <strong>Economize 16% pagando por ano</strong>
+              <span class="destaque-texto">Mesmos recursos, sem fidelidade e com 7 dias de garantia.</span>
+              <span class="destaque-acao">Ver planos <span>→</span></span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Ajuda -->
+        <li class="menu-item" data-menu-item>
+          <button type="button" class="gatilho" data-gatilho aria-expanded="false">
+            Ajuda
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="painel">
+            <div class="painel-colunas">
+              <div class="coluna">
+                <p class="coluna-titulo">Atendimento</p>
+                <ul>
+                  <li>
+                    <a href="/contato/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Contato e suporte</strong>
+                        <span>Todos os canais, e-mail e horários.</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href={SITE.whatsappLink('Olá! Preciso de atendimento da equipe Wide Host.')} target="_blank" rel="noopener noreferrer" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>WhatsApp {SITE.phoneDisplay}</strong>
+                        <span>Seg. a sáb., das 7h às 22h.</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="coluna">
+                <p class="coluna-titulo">Conteúdo</p>
+                <ul>
+                  <li>
+                    <a href="/perguntas-frequentes/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8m0 3.5h.01"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Perguntas frequentes</strong>
+                        <span>Respostas para as dúvidas mais comuns.</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${SITE.email}`} class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>E-mail direto</strong>
+                        <span>{SITE.email}</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <a href={SITE.whatsappLink('Olá! Gostaria de falar com o suporte humano da Wide Host.')} target="_blank" rel="noopener noreferrer" class="destaque">
+              <span class="destaque-rotulo">Atendimento humano</span>
+              <strong>Fale com gente de verdade</strong>
+              <span class="destaque-texto">Ticket 24 horas, WhatsApp de segunda a sábado e suporte técnico em português.</span>
+              <span class="destaque-acao">Chamar no WhatsApp <span>→</span></span>
+            </a>
+          </div>
+        </li>
+
+        <!-- Empresa -->
+        <li class="menu-item" data-menu-item>
+          <button type="button" class="gatilho" data-gatilho aria-expanded="false">
+            Empresa
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="painel">
+            <div class="painel-colunas unica">
+              <div class="coluna">
+                <p class="coluna-titulo">Wide Host</p>
+                <ul>
+                  <li>
+                    <a href="/sobre-nos/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Sobre nós</strong>
+                        <span>Infraestrutura brasileira com atendimento humano.</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/afiliados/" class="opcao">
+                      <span class="opcao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      </span>
+                      <span class="opcao-texto">
+                        <strong>Seja um afiliado</strong>
+                        <span>Indique a Wide Host e ganhe 30% recorrente.</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <a href="/sobre-nos/" class="destaque">
+              <span class="destaque-rotulo">Infraestrutura Brasil</span>
+              <strong>{SITE.sla} de SLA</strong>
+              <span class="destaque-texto">Servidores no Brasil em datacenter Tier III, com equipe acompanhando de perto.</span>
+              <span class="destaque-acao">Conhecer a Wide Host <span>→</span></span>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <a href="/contato/" class="menu-central">Falar com a equipe →</a>
+      <a href={SITE.whatsappLink()} target="_blank" rel="noopener noreferrer" class="menu-whatsapp">WhatsApp {SITE.phoneDisplay} →</a>
+    </nav>
+
+    <div class="acoes">
+      <a
+        href={SITE.whatsappLink('Olá! Gostaria de saber mais sobre os planos da Wide Host.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp"
+        aria-label="Falar no WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.98.58 3.82 1.57 5.37L2 22l4.77-1.54A9.94 9.94 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.8 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="/contato/" class="entrar">Contato</a>
+      <a href="/#planos" class="botao botao-primario pequeno">Ver planos</a>
+      <button type="button" class="abrir-menu" data-abrir-menu aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const topo = document.querySelector('[data-topo]');
+    const btnMenu = document.querySelector('[data-abrir-menu]');
+    const aviso = document.querySelector('[data-aviso]');
+
+    try {
+      if (localStorage.getItem('widehost-aviso-fechado') === '1') {
+        aviso?.remove();
+      }
+    } catch {}
+
+    document.querySelector('[data-fechar-aviso]')?.addEventListener('click', () => {
+      aviso?.remove();
+      document.documentElement.style.setProperty('--altura-aviso', '0px');
+      try {
+        localStorage.setItem('widehost-aviso-fechado', '1');
+      } catch {}
+    });
+
+    if (!document.querySelector('[data-aviso]')) {
+      document.documentElement.style.setProperty('--altura-aviso', '0px');
+    }
+
+    const onScroll = () => topo?.classList.toggle('rolou', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const items = [...document.querySelectorAll('[data-menu-item]')];
+    const isMobile = matchMedia('(max-width: 1000px)');
+    let closeTimer;
+
+    const setOpen = (active) => {
+      items.forEach((item) => {
+        const open = item === active;
+        item.classList.toggle('aberto', open);
+        item.querySelector('[data-gatilho]')?.setAttribute('aria-expanded', String(open));
+      });
+    };
+
+    items.forEach((item) => {
+      item.querySelector('[data-gatilho]')?.addEventListener('click', () => {
+        setOpen(item.classList.contains('aberto') ? null : item);
+      });
+      item.addEventListener('mouseenter', () => {
+        if (!isMobile.matches) {
+          clearTimeout(closeTimer);
+          setOpen(item);
+        }
+      });
+      item.addEventListener('mouseleave', () => {
+        if (!isMobile.matches) {
+          closeTimer = window.setTimeout(() => setOpen(null), 160);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(null);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!isMobile.matches && !e.target.closest('[data-menu-item]')) {
+        setOpen(null);
+      }
+    });
+
+    const closeMobile = () => {
+      topo?.classList.remove('menu-aberto');
+      btnMenu?.setAttribute('aria-expanded', 'false');
+      setOpen(null);
+    };
+
+    btnMenu?.addEventListener('click', () => {
+      const opened = topo?.classList.toggle('menu-aberto') ?? false;
+      btnMenu.setAttribute('aria-expanded', String(opened));
+    });
+
+    document.querySelectorAll('#menu a').forEach((link) => {
+      link.addEventListener('click', closeMobile);
+    });
+  })();
+</script>
+
+<style>
+  .aviso {
+    z-index: 60;
+    height: var(--altura-aviso);
+    background: linear-gradient(90deg, var(--noite), var(--texto) 50%, var(--noite));
+    color: var(--branco);
+    justify-content: center;
+    align-items: center;
+    padding: 0 48px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    display: flex;
+    position: relative;
+  }
+  .aviso p {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    overflow: hidden;
+  }
+  .aviso .tag {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ciano);
+    color: var(--noite);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.66rem;
+    font-weight: 800;
+  }
+  .curto {
+    display: none;
+  }
+  .aviso a {
+    background: var(--branco);
+    color: var(--texto);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .aviso button {
+    opacity: 0.8;
+    width: 28px;
+    height: 28px;
+    font-size: 1.4rem;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+  }
+  .aviso button:hover {
+    opacity: 1;
+  }
+
+  .topo {
+    top: calc(var(--altura-aviso) + 16px);
+    z-index: 50;
+    padding: 0 16px;
+    transition: top 0.3s;
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
+  .topo.rolou {
+    top: 12px;
+  }
+
+  .pilula {
+    max-width: calc(var(--largura) - 16px);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    background: #ffffffb8;
+    border: 1px solid #ffffffe6;
+    border-radius: 20px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 12px 0 22px;
+    transition: background-color 0.3s, box-shadow 0.3s, max-width 0.3s;
+    display: flex;
+    position: relative;
+    box-shadow: 0 10px 30px -18px #0e162140;
+  }
+
+  .rolou .pilula,
+  .menu-aberto .pilula,
+  .pilula:has(.aberto) {
+    border-color: var(--borda);
+    background: #fffffff5;
+    box-shadow: 0 20px 50px -24px #0e16214d;
+  }
+  .rolou .pilula {
+    max-width: 1080px;
+  }
+
+  .marca img {
+    width: 164px;
+    height: auto;
+  }
+
+  .menu-lista {
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    display: flex;
+  }
+
+  .gatilho {
+    color: var(--texto-suave);
+    border-radius: 10px;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    transition: color 0.2s, background-color 0.2s;
+    display: inline-flex;
+  }
+  .gatilho svg {
+    width: 14px;
+    transition: transform 0.2s;
+  }
+  .gatilho:hover,
+  .aberto .gatilho {
+    color: var(--texto);
+    background: #43c9d41a;
+  }
+  .aberto .gatilho svg {
+    transform: rotate(180deg);
+  }
+
+  .menu-central,
+  .menu-whatsapp {
+    display: none;
+  }
+
+  .painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    opacity: 0;
+    visibility: hidden;
+    border-radius: 22px;
+    grid-template-columns: 1fr 270px;
+    gap: 20px;
+    padding: 22px;
+    transition: opacity 0.2s, transform 0.2s, visibility 0s linear 0.2s;
+    display: grid;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    transform: translateY(-6px);
+    box-shadow: 0 40px 80px -30px #0e162159;
+  }
+  .painel::before {
+    content: '';
+    height: 14px;
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+  }
+  .aberto .painel {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: none;
+  }
+
+  .painel-colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    display: grid;
+  }
+  .painel-colunas.unica {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+
+  .coluna-titulo {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    padding: 4px 12px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .coluna ul {
+    gap: 2px;
+    list-style: none;
+    display: grid;
+  }
+
+  .opcao {
+    border-radius: 14px;
+    gap: 14px;
+    padding: 12px;
+    transition: background-color 0.2s;
+    display: flex;
+  }
+  .opcao:hover {
+    background: var(--gelo-2);
+  }
+  .opcao-icone {
+    width: 40px;
+    height: 40px;
+    color: var(--ciano-escuro);
+    background: #43c9d41a;
+    border-radius: 12px;
+    flex: none;
+    place-items: center;
+    transition: background-color 0.2s, color 0.2s;
+    display: grid;
+  }
+  .opcao:hover .opcao-icone {
+    background: var(--ciano);
+    color: var(--noite);
+  }
+  .opcao-icone svg {
+    width: 20px;
+    height: 20px;
+  }
+  .opcao-texto {
+    color: var(--texto-suave);
+    gap: 2px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    display: grid;
+  }
+  .opcao-texto strong {
+    color: var(--texto);
+    align-items: center;
+    gap: 8px;
+    font-size: 0.94rem;
+    display: flex;
+  }
+  .opcao-texto em {
+    color: var(--ciano-escuro);
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .etiqueta {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--musgo);
+    color: var(--noite);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .destaque {
+    color: var(--noite);
+    background: radial-gradient(circle at 100% 0%, #ffffff80, transparent 45%),
+      linear-gradient(150deg, #7fe2e8, var(--ciano) 55%, #55b9c4);
+    border-radius: 18px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+  .destaque-rotulo {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.78;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .destaque strong {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  .destaque-texto {
+    color: #0e1621bf;
+    flex: 1;
+    font-size: 0.87rem;
+  }
+  .destaque-acao {
+    background: var(--branco);
+    border-radius: 12px;
+    align-self: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: inline-flex;
+  }
+  .destaque-acao span {
+    transition: transform 0.2s;
+  }
+  .destaque:hover .destaque-acao span {
+    transform: translateX(3px);
+  }
+
+  .acoes {
+    align-items: center;
+    gap: 8px;
+    display: flex;
+  }
+  .entrar {
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .entrar:hover {
+    border-color: var(--ciano);
+  }
+  .whatsapp {
+    color: var(--texto);
+    border-radius: 12px;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    display: inline-flex;
+  }
+  .whatsapp svg {
+    color: #1fa855;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .whatsapp:hover {
+    background: #25d3661a;
+  }
+  .pequeno {
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 0.9rem;
+  }
+
+  .abrir-menu {
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: none;
+    position: relative;
+  }
+  .abrir-menu span {
+    background: var(--texto);
+    border-radius: 2px;
+    height: 2px;
+    transition: transform 0.25s, top 0.25s;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+  }
+  .abrir-menu span:first-child {
+    top: 17px;
+  }
+  .abrir-menu span:last-child {
+    top: 25px;
+  }
+  .menu-aberto .abrir-menu span:first-child {
+    top: 21px;
+    transform: rotate(45deg);
+  }
+  .menu-aberto .abrir-menu span:last-child {
+    top: 21px;
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 1000px) {
+    .abrir-menu {
+      display: block;
+    }
+    .entrar {
+      display: none;
+    }
+    .menu {
+      max-height: calc(100dvh - var(--altura-aviso) - 110px);
+      overscroll-behavior: contain;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      box-shadow: var(--sombra);
+      border-radius: 18px;
+      padding: 6px 14px 14px;
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      overflow-y: auto;
+    }
+    .menu-aberto .menu {
+      display: block;
+    }
+    .menu-lista {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .menu-item {
+      border-bottom: 1px solid var(--borda);
+    }
+    .gatilho {
+      width: 100%;
+      color: var(--texto);
+      border-radius: 0;
+      justify-content: space-between;
+      padding: 16px 6px;
+      font-size: 1rem;
+      background: transparent !important;
+    }
+    .painel {
+      opacity: 1;
+      visibility: visible;
+      box-shadow: none;
+      border: 0;
+      border-radius: 0;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 0 0 14px;
+      transition: none;
+      display: none;
+      position: static;
+      transform: none;
+    }
+    .painel::before {
+      display: none;
+    }
+    .aberto .painel {
+      display: grid;
+    }
+    .painel-colunas,
+    .painel-colunas.unica {
+      grid-template-columns: 1fr;
+      max-width: none;
+    }
+    .coluna-titulo {
+      padding: 8px 6px 4px;
+    }
+    .opcao {
+      padding: 10px 6px;
+    }
+    .menu-central {
+      color: var(--ciano-escuro);
+      padding: 16px 6px 4px;
+      font-weight: 700;
+      display: flex;
+    }
+    .menu-whatsapp {
+      color: #1a8f48;
+      padding: 12px 6px 0;
+      font-weight: 700;
+      display: flex;
+    }
+    .whatsapp {
+      padding: 10px;
+    }
+    .whatsapp span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .aviso {
+      justify-content: flex-start;
+      padding: 0 40px 0 12px;
+      font-size: 0.78rem;
+    }
+    .aviso .tag,
+    .longo {
+      display: none;
+    }
+    .curto {
+      display: inline;
+    }
+    .aviso a {
+      padding: 3px 10px;
+      font-size: 0.74rem;
+    }
+    .pilula {
+      height: 60px;
+      padding: 0 8px 0 16px;
+    }
+    .marca img {
+      width: 136px;
+    }
+    .pequeno {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+  }
+</style>

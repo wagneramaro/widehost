@@ -1,0 +1,377 @@
+---
+import { TESTIMONIALS } from '../data/site';
+---
+
+<!-- Avaliações -->
+<section class="secao avaliacoes" aria-labelledby="titulo-avaliacoes">
+  <div class="container">
+    <div class="cabeca-secao centro" data-revelar>
+      <span class="olho">Avaliação 5,0 ★ no Google</span>
+      <h2 class="titulo-secao" id="titulo-avaliacoes">O que dizem os clientes da Wide Host</h2>
+      <p class="sub-secao">Atendimento próximo, velocidade real e zero dor de cabeça na migração.</p>
+    </div>
+
+    <div class="cards-3" data-revelar>
+      {TESTIMONIALS.map((t) => (
+        <article class="card-box dep-card">
+          <div class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+          <p class="dep-texto">“{t.text}”</p>
+          <div class="dep-autor">
+            <span class="avatar">{t.initials}</span>
+            <div>
+              <strong>{t.name}</strong>
+              <span>{t.role} · {t.time}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Migração Grátis -->
+<section class="secao migracao" id="migracao">
+  <div class="container">
+    <div class="mig-grid">
+      <div data-revelar>
+        <span class="olho">Migração grátis</span>
+        <h2 class="titulo-secao">Migração de site grátis: a gente faz por você.</h2>
+        <p class="sub-secao">
+          Nossa equipe faz a migração completa, sem custo, em até 24 horas. Você não precisa mexer em nada técnico.
+        </p>
+
+        <ol class="passos">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>Você contrata</h3>
+              <p>Escolha o plano ideal e nos conte onde o seu site está hospedado hoje.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>A gente migra</h3>
+              <p>Copiamos arquivos, banco de dados e e-mails, sem tirar seu site do ar.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Você aprova</h3>
+              <p>Só apontamos o domínio depois que você conferir que está tudo 100% certo.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mig-acoes">
+          <a href="/migracao/" class="botao botao-primario">Quero migrar meu site <span class="seta">→</span></a>
+          <a href="/migracao/#como-funciona" class="botao botao-contorno">Como funciona</a>
+        </div>
+      </div>
+
+      <div class="mig-painel" data-revelar>
+        <div class="mig-topo">
+          <span>migração · seusite.com.br</span>
+          <span class="mig-tag">feita pela equipe Wide Host</span>
+        </div>
+        <div class="mig-rota">
+          <span>Hospedagem antiga</span>
+          <span class="seta-mig">→</span>
+          <strong>Wide Host</strong>
+        </div>
+        <ul class="mig-etapas">
+          <li><span class="check">✓</span> <span>Copiando arquivos do site</span> <small>2.418 arquivos</small></li>
+          <li><span class="check">✓</span> <span>Importando banco de dados</span> <small>wp_ · 41 tabelas</small></li>
+          <li><span class="check">✓</span> <span>Migrando contas de e-mail</span> <small>5 contas</small></li>
+          <li><span class="check">✓</span> <span>Ativando SSL e cache LiteSpeed</span> <small>ok</small></li>
+        </ul>
+        <div class="mig-progresso">
+          <div>
+            <span>Seu site continua no ar durante toda a migração</span>
+            <strong>100%</strong>
+          </div>
+          <div class="mig-barra"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Criou com IA -->
+<section class="secao ia" id="criado-com-ia">
+  <div class="container">
+    <div class="ia-caixa" data-revelar>
+      <div>
+        <span class="olho">Sites &amp; Apps com IA</span>
+        <h2 class="titulo-secao">Criou um site ou app com IA? Publique na Wide Host.</h2>
+        <p class="sub-secao">
+          Página feita no Claude ou ChatGPT, projeto no GitHub, site do Lovable ou aplicação Node.js. Mostramos o caminho para cada caso, com passo a passo e gente para ajudar.
+        </p>
+        <div class="ia-badges">
+          <span>Claude</span>
+          <span>ChatGPT</span>
+          <span>Lovable</span>
+          <span>GitHub</span>
+          <span>Node.js</span>
+          <span>n8n</span>
+        </div>
+        <a href="/sites-com-ia/" class="botao botao-primario sobre-escuro">Ver como publicar <span class="seta">→</span></a>
+      </div>
+      <div class="ia-term">
+        <pre><code>$ git push origin main
+<span class="ok">✓ Arquivos enviados para o cPanel</span>
+<span class="ok">✓ SSL ativado automaticamente</span>
+<span class="ok">✓ Site publicado em seusite.com.br</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .avaliacoes {
+    background: var(--gelo-2);
+  }
+  .dep-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dep-estrelas {
+    color: var(--laranja);
+    letter-spacing: 2px;
+    font-size: 1.05rem;
+  }
+  .dep-texto {
+    color: var(--texto);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+  .dep-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--texto);
+    color: var(--branco);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .dep-autor strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+  .dep-autor span {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+  }
+
+  .migracao {
+    background: var(--branco);
+  }
+  .mig-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .passos {
+    list-style: none;
+    display: grid;
+    gap: 20px;
+    margin: 32px 0;
+  }
+  .passos li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .num {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--gelo);
+    color: var(--ciano-escuro);
+    font-weight: 800;
+    font-size: 0.86rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .passos h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .passos p {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+  }
+  .mig-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .mig-painel {
+    background: var(--gelo-2);
+    border: 1px solid var(--borda);
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: var(--sombra);
+    display: grid;
+    gap: 18px;
+  }
+  .mig-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+  }
+  .mig-tag {
+    background: #3fb4da24;
+    color: var(--ciano-escuro);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.74rem;
+  }
+  .mig-rota {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+  }
+  .seta-mig {
+    color: var(--ciano-escuro);
+    font-weight: 800;
+  }
+  .mig-etapas {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .mig-etapas li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+  }
+  .mig-etapas small {
+    margin-left: auto;
+    color: var(--texto-suave);
+    font-family: var(--fonte-mono);
+    font-size: 0.74rem;
+  }
+  .check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #3fb4da29;
+    color: var(--ciano-escuro);
+    font-weight: 800;
+    font-size: 0.74rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .mig-progresso div:first-child {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+    color: var(--texto-suave);
+  }
+  .mig-barra {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--borda);
+    overflow: hidden;
+  }
+  .mig-barra span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ciano-escuro), var(--ciano));
+  }
+
+  /* AI banner */
+  .ia {
+    background: var(--branco);
+    padding-top: 24px;
+  }
+  .ia-caixa {
+    background: radial-gradient(circle at 90% 10%, #43c9d42b, transparent 50%), var(--noite);
+    color: var(--branco);
+    border-radius: 30px;
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .ia-caixa .olho {
+    color: var(--ciano);
+  }
+  .ia-caixa .sub-secao {
+    color: #ffffffa8;
+    margin-bottom: 22px;
+  }
+  .ia-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .ia-badges span {
+    background: #ffffff10;
+    border: 1px solid #ffffff1f;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .ia-term {
+    background: #0a1119;
+    border: 1px solid #ffffff1a;
+    border-radius: 18px;
+    padding: 24px;
+    font-family: var(--fonte-mono);
+    font-size: 0.86rem;
+    line-height: 1.85;
+    overflow-x: auto;
+  }
+  .ia-term .ok {
+    color: #4ade80;
+  }
+
+  @media (max-width: 960px) {
+    .mig-grid,
+    .ia-caixa {
+      grid-template-columns: 1fr;
+    }
+    .ia-caixa {
+      padding: 36px 24px;
+    }
+  }
+</style>

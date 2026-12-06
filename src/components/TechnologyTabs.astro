@@ -1,0 +1,501 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section class="secao por-dentro escuro" id="tecnologia">
+  <div class="container">
+    <div class="cabeca-secao" data-revelar>
+      <span class="olho">Por dentro da Wide Host</span>
+      <h2 class="titulo-secao">Infraestrutura de alta performance, explicada sem complicação.</h2>
+      <p class="sub-secao">Escolha um tema e veja o que roda por trás do seu site.</p>
+    </div>
+
+    <div class="lista-abas" role="tablist" aria-label="Tecnologia Wide Host" data-revelar>
+      <button type="button" role="tab" data-aba aria-selected="true" aria-controls="painel-perf" id="aba-perf">
+        Performance
+      </button>
+      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-infra" id="aba-infra" tabindex="-1">
+        Estrutura
+      </button>
+      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-cpanel" id="aba-cpanel" tabindex="-1">
+        Painel cPanel
+      </button>
+      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-node" id="aba-node" tabindex="-1">
+        Node.js e automações
+      </button>
+    </div>
+
+    <!-- Tab 1: Performance -->
+    <div class="painel-tech" id="painel-perf" role="tabpanel" aria-labelledby="aba-perf" data-painel>
+      <div class="tech-texto">
+        <h3>As notas que você acompanha, lá no alto</h3>
+        <p>
+          Seu cliente não vê o servidor, vê o site abrir. Com LiteSpeed, NVMe e a otimização que fazemos junto com você, o seu site vai bem onde importa: PageSpeed, GTmetrix e no connect rate dos seus anúncios.
+        </p>
+        <ul class="tech-lista">
+          <li>Notas altas no PageSpeed Insights e GTmetrix</li>
+          <li>Tela exibida em menos de 1 segundo</li>
+          <li>Connect rate maior: mais cliques do anúncio viram visitas</li>
+          <li>Otimização feita junto com a equipe Wide Host</li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Estrutura →</button>
+      </div>
+      <div class="tech-card">
+        <div class="card-topo">
+          <span>seusite.com.br</span>
+          <span class="badge-ok">Teste de velocidade aprovado</span>
+        </div>
+        <p class="sub-card-label">PageSpeed Insights · Google</p>
+        <div class="gauges">
+          <div class="gauge"><div class="ring">100</div><span>Performance</span></div>
+          <div class="gauge"><div class="ring">100</div><span>Acessibilidade</span></div>
+          <div class="gauge"><div class="ring">100</div><span>Práticas</span></div>
+          <div class="gauge"><div class="ring">100</div><span>SEO</span></div>
+        </div>
+        <div class="vitals">
+          <div>
+            <span>GTmetrix</span>
+            <strong>A+ · 100%</strong>
+          </div>
+          <div>
+            <span>Exibição (LCP)</span>
+            <strong>0,7s · Bom</strong>
+          </div>
+          <div>
+            <span>Bloqueio (TBT)</span>
+            <strong>18ms · Bom</strong>
+          </div>
+        </div>
+        <small class="nota-card">Resultado real de um site otimizado hospedado na Wide Host.</small>
+      </div>
+    </div>
+
+    <!-- Tab 2: Estrutura -->
+    <div class="painel-tech" id="painel-infra" role="tabpanel" aria-labelledby="aba-infra" data-painel hidden>
+      <div class="tech-texto">
+        <h3>Servidores Dell em datacenter Tier III</h3>
+        <p>
+          Hardware corporativo de verdade, no Brasil, perto dos seus visitantes. Monitoramento 24/7 e isolamento completo de recursos com CloudLinux.
+        </p>
+        <ul class="tech-lista">
+          <li>Processadores AMD EPYC de alta frequência</li>
+          <li>Discos corporativos Dell NVMe PCIe Gen 4</li>
+          <li>CloudLinux: recursos isolados por conta</li>
+          <li>Datacenter Tier III no estado de São Paulo</li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Painel cPanel →</button>
+      </div>
+      <div class="tech-card infra-card">
+        <img
+          src="/img/datacenter-widehost.jpg"
+          alt="Datacenter Tier III com servidores NVMe da Wide Host no Brasil"
+          width="640"
+          height="360"
+          loading="lazy"
+          class="dc-img"
+        />
+        <div class="infra-stats">
+          <div><strong>{SITE.sla}</strong><span>SLA Garantido</span></div>
+          <div><strong>Tier III</strong><span>São Paulo · BR</span></div>
+          <div><strong>NVMe Gen 4</strong><span>AMD EPYC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: cPanel -->
+    <div class="painel-tech" id="painel-cpanel" role="tabpanel" aria-labelledby="aba-cpanel" data-painel hidden>
+      <div class="tech-texto">
+        <h3>cPanel em português, do jeito que você já conhece</h3>
+        <p>
+          O painel de controle mais usado do mundo para gerenciar sites. Arquivos, bancos de dados, e-mails e aplicações Node.js em um só lugar.
+        </p>
+        <ul class="tech-lista">
+          <li>Gerenciador de arquivos e phpMyAdmin</li>
+          <li>Bancos de dados MySQL ilimitados</li>
+          <li>E-mails @seudominio com webmail profissional</li>
+          <li>Instalador automático WordPress &amp; staging</li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Node.js e automações →</button>
+      </div>
+      <div class="tech-card cpanel-mock">
+        <div class="cp-search">Pesquisar funções no cPanel... ( / )</div>
+        <div class="cp-group">
+          <p>Arquivos &amp; Backup</p>
+          <div class="cp-grid">
+            <span class="cp-item">Uso do disco</span>
+            <span class="cp-item">JetBackup 7 dias</span>
+            <span class="cp-item">Git™ Version Control</span>
+          </div>
+        </div>
+        <div class="cp-group">
+          <p>Software &amp; Performance</p>
+          <div class="cp-grid">
+            <span class="cp-item destaque">WordPress Manager</span>
+            <span class="cp-item destaque">LiteSpeed Cache</span>
+            <span class="cp-item destaque">Setup Node.js App</span>
+            <span class="cp-item">Softaculous Apps</span>
+            <span class="cp-item">Trabalhos Cron</span>
+            <span class="cp-item">Contas de E-mail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Node.js & IA -->
+    <div class="painel-tech" id="painel-node" role="tabpanel" aria-labelledby="aba-node" data-painel hidden>
+      <div class="tech-texto">
+        <h3>Aplicações Node.js e automações com IA</h3>
+        <p>
+          Bots, integrações, webhooks e rotinas automáticas também rodam na Wide Host. Crie a aplicação Node.js pelo cPanel, instale os pacotes e deixe rodando.
+        </p>
+        <ul class="tech-lista">
+          <li>Aplicações Node.js criadas diretamente pelo cPanel</li>
+          <li>Instalação de pacotes com npm</li>
+          <li>Acesso ao terminal a partir do plano Intermediário</li>
+          <li>Precisa de n8n dedicado? <a href="/vps-n8n/" class="link-ciano">Conheça a VPS n8n →</a></li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Voltar ao início: Performance →</button>
+      </div>
+      <div class="tech-card terminal-mock">
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <span>Terminal · ~/automacao</span>
+        </div>
+        <pre><code>~/automacao $ npm install
+<span class="t-ok">✓ pacotes instalados em 2.1s</span>
+
+~/automacao $ node index.js
+<span class="t-ok">✓ automação conectada na Wide Host</span>
+<span class="t-cy">▸ nova venda recebida → enviando para a planilha</span>
+<span class="t-cy">▸ lead do formulário → enviando para o CRM</span>
+<span class="t-dim">Setup Node.js App · automacao · rodando 24/7</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const abas = [...document.querySelectorAll('#tecnologia [data-aba]')];
+    if (!abas.length) return;
+
+    const ativar = (aba, focar = false) => {
+      abas.forEach((b) => {
+        const ativo = b === aba;
+        b.setAttribute('aria-selected', String(ativo));
+        b.tabIndex = ativo ? 0 : -1;
+        const painel = document.getElementById(b.getAttribute('aria-controls'));
+        if (painel) painel.hidden = !ativo;
+      });
+      if (focar) aba.focus();
+    };
+
+    const avancar = (dir) => {
+      const idx = abas.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+      const next = abas[(idx + dir + abas.length) % abas.length];
+      ativar(next);
+    };
+
+    abas.forEach((aba, idx) => {
+      aba.addEventListener('click', () => ativar(aba));
+      aba.addEventListener('keydown', (e) => {
+        const map = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: abas.length - 1 };
+        if (e.key in map) {
+          e.preventDefault();
+          ativar(abas[(map[e.key] + abas.length) % abas.length], true);
+        }
+      });
+    });
+
+    document.querySelectorAll('#tecnologia [data-proximo]').forEach((btn) => {
+      btn.addEventListener('click', () => avancar(1));
+    });
+  })();
+</script>
+
+<style>
+  .por-dentro {
+    background: radial-gradient(ellipse 60% 50% at 85% 0%, #3fb4da1f, transparent 70%), var(--escuro-1);
+  }
+  .lista-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .lista-abas button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid #ffffff1f;
+    background: #ffffff08;
+    color: #ffffffb3;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .lista-abas button:hover {
+    color: var(--branco);
+    border-color: #ffffff40;
+  }
+  .lista-abas button[aria-selected='true'] {
+    background: var(--ciano);
+    color: var(--noite);
+    border-color: var(--ciano);
+  }
+
+  .painel-tech {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .painel-tech[hidden] {
+    display: none;
+  }
+  .tech-texto h3 {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    margin-bottom: 14px;
+  }
+  .tech-texto p {
+    color: #ffffffad;
+    font-size: 1rem;
+    margin-bottom: 22px;
+  }
+  .tech-lista {
+    list-style: none;
+    display: grid;
+    gap: 11px;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+  }
+  .tech-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tech-lista li::before {
+    content: '✓';
+    color: var(--ciano);
+    font-weight: 800;
+  }
+  .link-ciano {
+    color: var(--ciano);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  .btn-proximo {
+    color: var(--ciano);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 8px 0;
+  }
+  .btn-proximo:hover {
+    text-decoration: underline;
+  }
+
+  .tech-card {
+    background: var(--noite);
+    border: 1px solid #ffffff1a;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--sombra-forte);
+  }
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ffffff14;
+    font-size: 0.85rem;
+    color: #ffffffb3;
+  }
+  .badge-ok {
+    background: #22c55e24;
+    color: #4ade80;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .sub-card-label {
+    margin: 18px 0 14px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff80;
+  }
+  .gauges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+  .gauge {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #ffffffb3;
+  }
+  .ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 4px solid #22c55e;
+    background: #22c55e18;
+    color: #4ade80;
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+  }
+  .vitals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #ffffff14;
+  }
+  .vitals div {
+    background: #ffffff08;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .vitals span {
+    display: block;
+    font-size: 0.72rem;
+    color: #ffffff80;
+  }
+  .vitals strong {
+    font-size: 0.92rem;
+    color: var(--ciano);
+  }
+  .nota-card {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.76rem;
+    color: #ffffff70;
+  }
+
+  .infra-card {
+    padding: 16px;
+  }
+  .dc-img {
+    width: 100%;
+    border-radius: 16px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .infra-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .infra-stats div {
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .infra-stats strong {
+    display: block;
+    color: var(--ciano);
+    font-size: 1.05rem;
+  }
+  .infra-stats span {
+    font-size: 0.76rem;
+    color: #ffffff90;
+  }
+
+  .cpanel-mock {
+    display: grid;
+    gap: 18px;
+  }
+  .cp-search {
+    background: #ffffff0d;
+    border: 1px solid #ffffff1a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: #ffffff78;
+  }
+  .cp-group p {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff78;
+    margin-bottom: 10px;
+  }
+  .cp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cp-item {
+    background: #ffffff0a;
+    border: 1px solid #ffffff14;
+    border-radius: 10px;
+    padding: 12px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .cp-item.destaque {
+    background: #3fb4da29;
+    box-shadow: 0 0 0 1px #3fb4da59;
+    color: var(--ciano-claro);
+  }
+
+  .terminal-mock {
+    padding: 0;
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 16px;
+    background: #ffffff08;
+    border-bottom: 1px solid #ffffff14;
+    font-family: var(--fonte-mono);
+    font-size: 0.78rem;
+    color: #ffffff8c;
+  }
+  .term-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff2e;
+  }
+  .terminal-mock pre {
+    padding: 22px;
+    font-family: var(--fonte-mono);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .t-ok {
+    color: #4ade80;
+  }
+  .t-cy {
+    color: var(--ciano);
+  }
+  .t-dim {
+    color: #ffffff6e;
+  }
+
+  @media (max-width: 960px) {
+    .painel-tech {
+      grid-template-columns: 1fr;
+    }
+    .gauges {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cp-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

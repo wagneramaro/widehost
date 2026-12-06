@@ -1,0 +1,408 @@
+---
+import { HOSTING_PLANS, SITE } from '../data/site';
+
+const resultadosJson = JSON.stringify(
+  HOSTING_PLANS.map((p) => ({
+    nome: p.nome,
+    preco: `${p.mensal.inteiro}${p.mensal.centavos}`,
+    link: SITE.whatsappLink(`Olá! Quero contratar o Plano ${p.nome} da Wide Host.`),
+  }))
+);
+---
+
+<section class="cta-final" id="qual-plano">
+  <div class="container">
+    <div class="caixa" data-revelar>
+      <div class="aneis" aria-hidden="true"></div>
+
+      <div class="texto">
+        <span class="olho">Qual plano é o meu?</span>
+        <h2>Descubra o plano ideal em 5 perguntas.</h2>
+        <p>
+          Responda rapidinho e veja qual plano combina com o seu site. Se preferir, nossa equipe confirma a escolha com você no WhatsApp.
+        </p>
+        <ul class="selos">
+          <li>7 dias de garantia</li>
+          <li>Sem fidelidade</li>
+          <li>Migração grátis</li>
+        </ul>
+        <div style="margin-top: 26px;">
+          <a href="/#planos" class="botao botao-escuro">Ver todos os planos</a>
+        </div>
+      </div>
+
+      <div
+        class="quiz"
+        data-quiz
+        data-resultados={resultadosJson}
+        data-wa={SITE.whatsappBase}
+      >
+        <!-- Step 1 -->
+        <fieldset data-etapa>
+          <div class="progresso"><i class="feito"></i><i></i><i></i><i></i><i></i></div>
+          <legend><span>Pergunta 1 de 5</span>Em que momento está o seu site?</legend>
+          <div class="opcoes">
+            <button type="button" class="opcao" data-minimo="0" data-motivo="Ideal para sites começando com ótimo custo-benefício">Começando, com poucos acessos <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="1" data-motivo="Estrutura preparada para crescimento contínuo">Crescendo, com acessos todos os dias <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="2" data-motivo="Mais memória e NVMe para projetos robustos">Projeto grande, com bastante estrutura <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="3" data-motivo="Alta capacidade para sites consolidados">Consolidado, com muitos acessos <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="sob-medida" data-motivo="Recursos dedicados para lançamentos">Lançamentos e picos de acesso <span>→</span></button>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset data-etapa hidden>
+          <div class="progresso"><i class="feito"></i><i class="feito"></i><i></i><i></i><i></i></div>
+          <legend><span>Pergunta 2 de 5</span>Quantos sites você vai hospedar?</legend>
+          <div class="opcoes">
+            <button type="button" class="opcao" data-minimo="0" data-motivo="Comporta perfeitamente 1 site principal">1 site <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="2" data-motivo="Suporta até 3 sites no mesmo plano">2 ou 3 sites <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="3" data-motivo="Suporta até 4 sites com 100 GB NVMe">4 sites <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="sob-medida" data-motivo="Estrutura dedicada para múltiplos projetos">Mais de 4 sites <span>→</span></button>
+          </div>
+          <button type="button" class="voltar" data-voltar>← Voltar</button>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset data-etapa hidden>
+          <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i></i><i></i></div>
+          <legend><span>Pergunta 3 de 5</span>Vai anunciar o site no Google ou nas redes sociais?</legend>
+          <div class="opcoes">
+            <button type="button" class="opcao" data-minimo="1" data-motivo="Performance otimizada para maior connect rate em anúncios">Sim, vou fazer tráfego pago <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="0" data-motivo="">Não, por enquanto não <span>→</span></button>
+          </div>
+          <button type="button" class="voltar" data-voltar>← Voltar</button>
+        </fieldset>
+
+        <!-- Step 4 -->
+        <fieldset data-etapa hidden>
+          <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i><i></i></div>
+          <legend><span>Pergunta 4 de 5</span>Quantos e-mails com o seu domínio você precisa?</legend>
+          <div class="opcoes">
+            <button type="button" class="opcao" data-minimo="0" data-motivo="">Até 5 contas <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="1" data-motivo="Inclui até 10 contas de e-mail profissional">De 6 a 10 contas <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="2" data-motivo="Inclui até 25 contas de e-mail profissional">De 11 a 25 contas <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="3" data-motivo="Inclui até 50 contas de e-mail profissional">Mais de 25 contas <span>→</span></button>
+          </div>
+          <button type="button" class="voltar" data-voltar>← Voltar</button>
+        </fieldset>
+
+        <!-- Step 5 -->
+        <fieldset data-etapa hidden>
+          <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i></div>
+          <legend><span>Pergunta 5 de 5</span>Vai usar Elementor PRO ou acesso ao terminal?</legend>
+          <div class="opcoes">
+            <button type="button" class="opcao" data-minimo="1" data-motivo="Elementor PRO original e acesso ao terminal inclusos">Sim, preciso de um dos dois <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="0" data-motivo="">Não, ou ainda não sei <span>→</span></button>
+          </div>
+          <button type="button" class="voltar" data-voltar>← Voltar</button>
+        </fieldset>
+
+        <!-- Result -->
+        <div data-resultado hidden>
+          <p class="resultado-rotulo">O plano ideal para você</p>
+          <h3 class="resultado-nome" data-nome>Plano Intermediário</h3>
+          <p class="resultado-preco">a partir de <strong data-preco>R$ 49,90</strong>/mês</p>
+          <ul class="motivos" data-motivos></ul>
+          <div class="resultado-acoes">
+            <a href="/#planos" target="_blank" rel="noopener noreferrer" class="botao botao-primario" data-contratar>
+              Contratar agora <span class="seta">→</span>
+            </a>
+            <a href={SITE.whatsappLink()} target="_blank" rel="noopener noreferrer" class="botao botao-contorno" data-confirmar>
+              Confirmar no WhatsApp
+            </a>
+          </div>
+          <button type="button" class="voltar" data-recomecar>↺ Refazer as perguntas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const quiz = document.querySelector('[data-quiz]');
+    if (!quiz) return;
+    const etapas = [...quiz.querySelectorAll('[data-etapa]')];
+    const resultado = quiz.querySelector('[data-resultado]');
+    const planos = JSON.parse(quiz.dataset.resultados);
+    const waBase = quiz.dataset.wa + '&text=';
+    let respostas = [];
+
+    const mostrar = (i) => {
+      etapas.forEach((e, j) => (e.hidden = j !== i));
+      resultado.hidden = i !== 'fim';
+    };
+
+    const concluir = () => {
+      const sobMedida = respostas.some((r) => r.minimo === 'sob-medida');
+      const indice = Math.max(...respostas.map((r) => (r.minimo === 'sob-medida' ? 0 : Number(r.minimo))));
+      const motivos = respostas.filter((r) => Number(r.minimo) === indice && r.motivo).map((r) => r.motivo);
+      const escolhas = respostas.map((r) => r.texto).join('; ');
+
+      let nome, preco, link;
+      if (sobMedida) {
+        nome = 'Alto tráfego';
+        preco = 'R$ 249,90';
+        link = '/hospedagem-alto-trafego/';
+        motivos.splice(0, motivos.length, 'Estrutura dedicada para picos de acesso e lançamentos', 'Nossa equipe monta o servidor de acordo com a sua necessidade');
+      } else {
+        nome = planos[indice].nome;
+        preco = `R$ ${planos[indice].preco}`;
+        link = planos[indice].link;
+      }
+      if (!motivos.length) motivos.push('Todos os recursos essenciais com o melhor custo');
+      motivos.push('Plugins premium, backup 7 dias e SSL inclusos');
+
+      resultado.querySelector('[data-nome]').textContent = sobMedida ? nome : `Plano ${nome}`;
+      resultado.querySelector('[data-preco]').textContent = preco;
+      const lista = resultado.querySelector('[data-motivos]');
+      lista.replaceChildren(...motivos.map((m) => Object.assign(document.createElement('li'), { textContent: m })));
+      const contratar = resultado.querySelector('[data-contratar]');
+      contratar.href = link;
+      if (sobMedida) {
+        contratar.removeAttribute('target');
+      } else {
+        contratar.setAttribute('target', '_blank');
+      }
+      contratar.firstChild.textContent = sobMedida ? 'Conhecer o plano ' : 'Contratar agora ';
+      resultado.querySelector('[data-confirmar]').href =
+        waBase + encodeURIComponent(`Olá! Fiz o teste no site da Wide Host e deu ${sobMedida ? nome : 'Plano ' + nome}. Minhas respostas: ${escolhas}. Pode me ajudar a confirmar?`);
+      mostrar('fim');
+    };
+
+    etapas.forEach((etapa, i) => {
+      etapa.querySelectorAll('.opcao').forEach((botao) =>
+        botao.addEventListener('click', () => {
+          respostas[i] = {
+            minimo: botao.dataset.minimo,
+            motivo: botao.dataset.motivo,
+            texto: botao.firstChild.textContent.trim(),
+          };
+          respostas = respostas.slice(0, i + 1);
+          i + 1 < etapas.length ? mostrar(i + 1) : concluir();
+        })
+      );
+      etapa.querySelector('[data-voltar]')?.addEventListener('click', () => mostrar(i - 1));
+    });
+
+    quiz.querySelector('[data-recomecar]')?.addEventListener('click', () => {
+      respostas = [];
+      mostrar(0);
+    });
+  })();
+</script>
+
+<style>
+  .cta-final {
+    background: var(--branco);
+    padding: 0 0 112px;
+    scroll-margin-top: 110px;
+  }
+  .caixa {
+    isolation: isolate;
+    color: var(--noite);
+    border: 1px solid var(--borda);
+    background: radial-gradient(circle at 10% 0%, #fffc, transparent 45%),
+      radial-gradient(circle at 100% 100%, #3fb4da38, transparent 50%),
+      linear-gradient(135deg, #eef4f9, #dce8f2);
+    border-radius: 32px;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: 52px;
+    padding: 68px 60px;
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+  .caixa .aneis {
+    --cor-anel: #1a253314;
+    --cor-feixe: #3fb4da33;
+    width: 1000px;
+    bottom: -560px;
+    left: -380px;
+  }
+  .texto,
+  .quiz {
+    position: relative;
+    z-index: 1;
+  }
+  h2 {
+    letter-spacing: -0.035em;
+    margin: 16px 0;
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  }
+  .texto > p {
+    color: #0e1621b8;
+    max-width: 460px;
+    font-size: 1.05rem;
+  }
+  .selos {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    list-style: none;
+    display: flex;
+  }
+  .selos li {
+    white-space: nowrap;
+    background: #ffffffa8;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .selos li::before {
+    content: '✓ ';
+    color: var(--ciano-escuro);
+  }
+
+  .quiz {
+    background: var(--branco);
+    border-radius: 24px;
+    min-height: 380px;
+    padding: 30px;
+    box-shadow: 0 40px 80px -30px #0e162159;
+  }
+  fieldset {
+    border: 0;
+  }
+  .progresso {
+    gap: 6px;
+    margin-bottom: 20px;
+    display: flex;
+  }
+  .progresso i {
+    background: var(--gelo);
+    border-radius: 99px;
+    flex: 1;
+    height: 5px;
+  }
+  .progresso i.feito {
+    background: linear-gradient(90deg, var(--ciano-escuro), var(--ciano));
+  }
+  legend {
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  legend span {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: block;
+  }
+  .opcoes {
+    gap: 8px;
+    display: grid;
+  }
+  .opcao {
+    text-align: left;
+    border: 1.5px solid var(--borda);
+    border-radius: 14px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: border-color 0.2s, background-color 0.2s;
+    display: flex;
+  }
+  .opcao span {
+    color: var(--ciano-escuro);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: translateX(-4px);
+  }
+  .opcao:hover {
+    border-color: var(--ciano);
+    background: #43c9d412;
+  }
+  .opcao:hover span {
+    opacity: 1;
+    transform: none;
+  }
+  .voltar {
+    color: var(--texto-suave);
+    margin-top: 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .voltar:hover {
+    color: var(--texto);
+  }
+
+  .resultado-rotulo {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .resultado-nome {
+    letter-spacing: -0.03em;
+    color: var(--ciano-escuro);
+    margin-top: 6px;
+    font-size: 1.95rem;
+    font-weight: 800;
+  }
+  .resultado-preco {
+    color: var(--texto-suave);
+    margin-top: 4px;
+  }
+  .resultado-preco strong {
+    color: var(--texto);
+    font-size: 1.15rem;
+  }
+  .motivos {
+    background: var(--gelo-2);
+    border-radius: 14px;
+    gap: 8px;
+    margin: 20px 0 24px;
+    padding: 16px;
+    font-size: 0.9rem;
+    list-style: none;
+    display: grid;
+  }
+  .motivos li {
+    gap: 10px;
+    display: flex;
+  }
+  .motivos li::before {
+    content: '✓';
+    color: var(--ciano-escuro);
+    font-weight: 800;
+  }
+  .resultado-acoes {
+    flex-wrap: wrap;
+    gap: 10px;
+    display: flex;
+  }
+
+  @media (max-width: 960px) {
+    .caixa {
+      border-radius: 24px;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 48px 24px;
+    }
+  }
+  @media (max-width: 640px) {
+    .cta-final {
+      padding-bottom: 80px;
+    }
+    .quiz {
+      min-height: 0;
+      padding: 22px 18px;
+    }
+    .resultado-acoes .botao {
+      flex: 100%;
+    }
+  }
+</style>

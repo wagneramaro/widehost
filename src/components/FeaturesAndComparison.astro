@@ -1,0 +1,503 @@
+---
+import { COMPARISON_ROWS } from '../data/site';
+---
+
+<section class="secao recursos" id="recursos">
+  <div class="container">
+    <div class="cabeca-secao" data-revelar>
+      <span class="olho">Performance</span>
+      <h2 class="titulo-secao">
+        Hospedagem rápida segura o visitante <span class="tom">e ajuda você a vender mais.</span>
+      </h2>
+      <p class="sub-secao">
+        Cada segundo de carregamento conta. Por isso a estrutura da Wide Host é pensada para velocidade, e os recursos premium já vêm no plano.
+      </p>
+    </div>
+
+    <div class="bento" data-revelar>
+      <!-- Card 1: NVMe + LiteSpeed (wide) -->
+      <article class="bento-card largo">
+        <h3>NVMe + LiteSpeed</h3>
+        <p>
+          Discos NVMe PCIe Gen 4 e um servidor web feito para WordPress. Somando a otimização que nossa equipe faz junto com você, seu site abre muito mais rápido.
+        </p>
+        <div class="barras">
+          <div class="barra-item">
+            <div class="barra-topo">
+              <strong>Wide Host + otimização</strong>
+              <span class="tag-rapido">Ultra-rápido · 0,7s</span>
+            </div>
+            <div class="trilha"><div class="fill destaque" style="width: 96%"></div></div>
+          </div>
+          <div class="barra-item">
+            <div class="barra-topo">
+              <span>Hospedagem comum + otimização</span>
+              <span>Normal · 2,4s</span>
+            </div>
+            <div class="trilha"><div class="fill" style="width: 58%"></div></div>
+          </div>
+          <div class="barra-item">
+            <div class="barra-topo">
+              <span>Hospedagem comum sem otimização</span>
+              <span>Lento · 4,8s</span>
+            </div>
+            <div class="trilha"><div class="fill lento" style="width: 26%"></div></div>
+          </div>
+        </div>
+        <div class="chips-tech">
+          <span>NVMe Gen 4</span>
+          <span>LiteSpeed</span>
+          <span>Cache no servidor</span>
+          <span>CloudLinux</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Servidores no Brasil -->
+      <article class="bento-card c-ping">
+        <h3>Servidores no Brasil</h3>
+        <p>
+          Seu visitante está aqui, seu site também. Menos distância física, menos latência (ping) e abertura muito mais rápida.
+        </p>
+        <div class="ping-box">
+          <div class="ping-row ativo">
+            <span class="sigla">BR</span>
+            <div>
+              <strong>São Paulo, Brasil</strong>
+              <span>~12 ms · Menor ping</span>
+            </div>
+            <span class="ping-dot"></span>
+          </div>
+          <div class="ping-row">
+            <span class="sigla fora">EUA</span>
+            <div>
+              <strong>Estados Unidos</strong>
+              <span>~145 ms · Maior ping</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Plugins premium -->
+      <article class="bento-card">
+        <h3>Plugins premium inclusos</h3>
+        <p>Licenças originais que custariam caro à parte em dólar, já inclusas no seu plano em real.</p>
+        <ul class="lista-plugins">
+          <li><strong>WP Rocket</strong><span>Todos os planos</span></li>
+          <li><strong>LiteSpeed Cache</strong><span>Todos os planos</span></li>
+          <li><strong>Elementor PRO</strong><span>A partir do Intermediário</span></li>
+        </ul>
+      </article>
+
+      <!-- Card 4: Backup incluso -->
+      <article class="bento-card">
+        <h3>Backup incluso</h3>
+        <p>Guardamos cópias automáticas dos últimos 7 dias como cortesia. Restaure arquivos ou bancos em poucos cliques.</p>
+        <div class="semana" aria-label="Backup automático nos 7 dias da semana">
+          <span>✓ S</span>
+          <span>✓ T</span>
+          <span>✓ Q</span>
+          <span>✓ Q</span>
+          <span>✓ S</span>
+          <span>✓ S</span>
+          <span>✓ D</span>
+        </div>
+        <small class="backup-nota">Último backup automático: hoje</small>
+      </article>
+
+      <!-- Card 5: Proteção ativa -->
+      <article class="bento-card">
+        <h3>Proteção ativa, o tempo todo</h3>
+        <p>
+          Monitoramos os servidores sem parar: bloqueamos invasões, aplicamos patches de segurança e removemos malwares. Você não configura nada.
+        </p>
+        <div class="chips-tech">
+          <span>Firewall WAF</span>
+          <span>Antimalware</span>
+          <span>Atualizações</span>
+          <span>SSL grátis</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="stack-bar" data-revelar>
+      <span>Tecnologia que roda por trás:</span>
+      <div class="stack-logos">
+        <span>cPanel</span>
+        <span>LiteSpeed</span>
+        <span>Cloudflare</span>
+        <span>CloudLinux</span>
+        <span>Imunify / WAF</span>
+        <span>Elementor PRO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao comparativo">
+  <div class="container">
+    <div class="cabeca-secao centro" data-revelar>
+      <span class="olho">Por que a Wide Host</span>
+      <h2 class="titulo-secao">O que muda quando seu site vem para a Wide Host.</h2>
+      <p class="sub-secao">Comparamos com o que é comum no mercado de hospedagem. Ponto a ponto, sem letra miúda.</p>
+    </div>
+
+    <div class="tabela-comp" data-revelar>
+      <div class="comp-head">
+        <span>Tema</span>
+        <span>Hospedagem comum</span>
+        <span class="wh-col">Wide Host</span>
+      </div>
+      {COMPARISON_ROWS.map((row) => (
+        <div class="comp-row">
+          <strong class="comp-tema">{row.tema}</strong>
+          <div class="comp-comum">
+            <span class="x-mark" aria-hidden="true">✕</span>
+            <span>{row.comum}</span>
+          </div>
+          <div class="comp-wh">
+            <span class="v-mark" aria-hidden="true">✓</span>
+            <span>{row.widehost}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="comp-cta" data-revelar>
+      <p>Pronto para sentir a diferença no seu site?</p>
+      <a href="/#planos" class="botao botao-primario">Conhecer os planos <span class="seta">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recursos {
+    background: var(--gelo-2);
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .bento-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+  }
+  .bento-card.largo {
+    grid-column: span 2;
+  }
+  .bento-card h3 {
+    font-size: 1.3rem;
+  }
+  .bento-card p {
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+  }
+
+  .barras {
+    display: grid;
+    gap: 14px;
+    margin: 8px 0;
+  }
+  .barra-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    margin-bottom: 6px;
+    color: var(--texto-suave);
+  }
+  .barra-topo strong {
+    color: var(--texto);
+  }
+  .tag-rapido {
+    color: var(--ciano-escuro);
+    font-weight: 700;
+  }
+  .trilha {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--gelo);
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #9db2c4;
+  }
+  .fill.destaque {
+    background: linear-gradient(90deg, var(--ciano-escuro), var(--ciano));
+  }
+  .fill.lento {
+    background: #cbd5e1;
+  }
+
+  .chips-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .chips-tech span {
+    background: var(--gelo);
+    color: var(--texto);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .c-ping {
+    background: radial-gradient(circle at 85% 0%, #3fb4da24, transparent 60%),
+      linear-gradient(180deg, #eef4f9, var(--branco));
+    border-color: #3fb4da4d;
+  }
+  .ping-box {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .ping-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+  }
+  .ping-row.ativo {
+    border-color: var(--ciano);
+    box-shadow: 0 10px 24px -16px #1d6c9080;
+  }
+  .sigla {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--texto);
+    color: var(--branco);
+    font-weight: 800;
+    font-size: 0.78rem;
+    display: grid;
+    place-items: center;
+  }
+  .sigla.fora {
+    background: var(--gelo);
+    color: var(--texto-suave);
+  }
+  .ping-row strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+  .ping-row span {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+  }
+  .ping-dot {
+    margin-left: auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px #22c55e33;
+  }
+
+  .lista-plugins {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .lista-plugins li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--gelo-2);
+    border-radius: 12px;
+    font-size: 0.86rem;
+  }
+  .lista-plugins span {
+    font-size: 0.76rem;
+    color: var(--ciano-escuro);
+    font-weight: 700;
+  }
+
+  .semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: auto;
+  }
+  .semana span {
+    text-align: center;
+    padding: 9px 4px;
+    border-radius: 10px;
+    background: #3fb4da24;
+    color: var(--ciano-escuro);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .backup-nota {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+  }
+
+  .stack-bar {
+    margin-top: 32px;
+    padding: 20px 26px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.84rem;
+    color: var(--texto-suave);
+    font-weight: 600;
+  }
+  .stack-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .stack-logos span {
+    padding: 6px 14px;
+    background: var(--gelo-2);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    color: var(--texto);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* Comparison */
+  .comparativo {
+    background: var(--branco);
+  }
+  .tabela-comp {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: var(--branco);
+    box-shadow: var(--sombra);
+  }
+  .comp-head,
+  .comp-row {
+    display: grid;
+    grid-template-columns: 0.7fr 1.15fr 1.15fr;
+    align-items: center;
+  }
+  .comp-head {
+    background: var(--gelo-2);
+    border-bottom: 1px solid var(--borda);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+  .comp-head span {
+    padding: 18px 24px;
+  }
+  .comp-head .wh-col {
+    background: linear-gradient(180deg, #e5f5f8, #eef7fa);
+    color: var(--ciano-escuro);
+  }
+  .comp-row {
+    border-top: 1px solid var(--borda);
+  }
+  .comp-tema {
+    padding: 20px 24px;
+    font-size: 0.98rem;
+  }
+  .comp-comum,
+  .comp-wh {
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.92rem;
+    height: 100%;
+  }
+  .comp-comum {
+    color: var(--texto-suave);
+  }
+  .comp-wh {
+    background: linear-gradient(180deg, #eef6fa, #f7fbfd);
+    color: var(--texto);
+    font-weight: 600;
+    border-left: 1px solid #3fb4da33;
+  }
+  .x-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex: none;
+    margin-top: 2px;
+  }
+  .v-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #43c9d433;
+    color: var(--ciano-escuro);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex: none;
+    margin-top: 2px;
+  }
+  .comp-cta {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 960px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .bento-card.largo {
+      grid-column: span 1;
+    }
+    .comp-head {
+      display: none;
+    }
+    .comp-row {
+      grid-template-columns: 1fr;
+    }
+    .comp-tema {
+      padding: 18px 20px 6px;
+      background: var(--gelo-2);
+    }
+    .comp-comum,
+    .comp-wh {
+      padding: 14px 20px;
+      border-left: 0;
+    }
+  }
+</style>

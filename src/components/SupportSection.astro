@@ -1,0 +1,372 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section class="secao suporte" id="suporte">
+  <div class="container">
+    <div class="painel" data-revelar>
+      <div class="aneis" aria-hidden="true"></div>
+
+      <div class="texto">
+        <span class="olho">Atendimento humanizado</span>
+        <h2 class="titulo-secao">Suporte humano em português, de quem entende do seu site.</h2>
+        <p class="sub-secao">
+          Você fala com a nossa equipe técnica, que conhece WordPress, Node.js e cPanel a fundo. Sem fila infinita e sem resposta pronta.
+        </p>
+
+        <ul class="canais">
+          <li class="aberto">
+            <div class="canal-topo">
+              <strong>WhatsApp</strong>
+              <span class="status" data-agenda='{"dias":[1,2,3,4,5,6],"de":7,"ate":22}'>
+                <i></i><span data-status>Online agora</span>
+              </span>
+            </div>
+            <p>Dúvidas sobre planos, migração, otimização e pagamentos.</p>
+            <a
+              href={SITE.whatsappLink('Olá! Quero falar com a equipe de suporte da Wide Host.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="acao"
+            >
+              Chamar {SITE.phoneDisplay} <span>→</span>
+            </a>
+            <small>Seg. a sáb., das 7h às 22h</small>
+          </li>
+
+          <li class="aberto">
+            <div class="canal-topo">
+              <strong>E-mail / Ticket</strong>
+              <span class="status"><i></i><span>24 horas</span></span>
+            </div>
+            <p>Canal oficial do suporte técnico para demandas e migrações.</p>
+            <a href={`mailto:${SITE.email}`} class="acao">
+              Enviar e-mail <span>→</span>
+            </a>
+            <small>{SITE.email}</small>
+          </li>
+
+          <li class="aberto">
+            <div class="canal-topo">
+              <strong>Atendimento</strong>
+              <span class="status" data-agenda='{"dias":[1,2,3,4,5],"de":8,"ate":18}'>
+                <i></i><span data-status>Online agora</span>
+              </span>
+            </div>
+            <p>Fale direto com um especialista técnico sobre seu projeto.</p>
+            <a href="/contato/" class="acao">
+              Todos os canais <span>→</span>
+            </a>
+            <small>Seg. a sex., das 8h às 18h</small>
+          </li>
+        </ul>
+      </div>
+
+      <div class="conversa" aria-label="Exemplo de atendimento técnico Wide Host">
+        <div class="conversa-topo">
+          <img src="/favicon.svg" alt="Wide Host" width="38" height="38" />
+          <div>
+            <strong>Suporte Wide Host</strong>
+            <span><i></i> respondendo agora</span>
+          </div>
+          <span class="mono">#ticket</span>
+        </div>
+
+        <div class="mensagens">
+          <p class="cliente">Oi! Meu site ficou lento depois que instalei um plugin novo 😕</p>
+          <p class="equipe">
+            Oi! Já estou olhando aqui. O plugin estava gerando muitas consultas no banco. Desativei e limpei o cache LiteSpeed.
+          </p>
+          <p class="equipe">Pode conferir agora? Seu site voltou a abrir em menos de 1s.</p>
+          <p class="cliente">Nossa, voltou voando! Muito obrigado!</p>
+          <p class="digitando" aria-hidden="true"><i></i><i></i><i></i></p>
+        </div>
+
+        <a
+          href={SITE.whatsappLink('Olá! Preciso de ajuda com o meu site na Wide Host.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="campo"
+        >
+          <span>Escreva para a gente no WhatsApp...</span>
+          <b>➤</b>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    try {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+      const hour = now.getHours() + now.getMinutes() / 60;
+      document.querySelectorAll('[data-agenda]').forEach((el) => {
+        const cfg = JSON.parse(el.dataset.agenda);
+        const open = cfg.dias.includes(now.getDay()) && hour >= cfg.de && hour < cfg.ate;
+        el.closest('li')?.classList.toggle('aberto', open);
+        const txt = el.querySelector('[data-status]');
+        if (txt) txt.textContent = open ? 'Online agora' : 'Fora do horário';
+      });
+    } catch {}
+  })();
+</script>
+
+<style>
+  .suporte {
+    background: var(--branco);
+  }
+  .painel {
+    color: var(--noite);
+    border: 1px solid var(--borda);
+    background: radial-gradient(circle at 10% 0%, #fffc, transparent 45%),
+      radial-gradient(circle at 100% 100%, #3fb4da38, transparent 50%),
+      linear-gradient(135deg, #eef4f9, #dce8f2);
+    border-radius: 32px;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 52px;
+    padding: 60px;
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+  .painel .aneis {
+    z-index: 0;
+    --cor-anel: #1a253314;
+    --cor-feixe: #3fb4da33;
+    width: 900px;
+    bottom: -420px;
+    left: -360px;
+  }
+  .texto,
+  .conversa {
+    position: relative;
+    z-index: 1;
+  }
+  .titulo-secao {
+    color: var(--noite);
+  }
+  .sub-secao {
+    color: #0e1621b8;
+  }
+  .canais {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+    list-style: none;
+    display: grid;
+  }
+  .canais li {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    background: #ffffffb8;
+    border: 1px solid #ffffffe6;
+    border-radius: 18px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    display: flex;
+  }
+  .canal-topo {
+    flex-direction: column;
+    gap: 5px;
+    display: flex;
+  }
+  .canal-topo strong {
+    font-size: 1.02rem;
+  }
+  .status {
+    color: #0e162199;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    display: inline-flex;
+  }
+  .status i {
+    background: #9aa9b8;
+    border-radius: 50%;
+    flex: none;
+    width: 7px;
+    height: 7px;
+  }
+  .aberto .status {
+    color: #157a3a;
+    font-weight: 700;
+  }
+  .aberto .status i {
+    background: #22c55e;
+    box-shadow: 0 0 0 3px #22c55e40;
+  }
+  .canais p {
+    color: #0e1621b3;
+    flex-grow: 1;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .acao {
+    color: var(--noite);
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: inline-flex;
+  }
+  .acao span {
+    transition: transform 0.2s;
+  }
+  .acao:hover span {
+    transform: translateX(3px);
+  }
+  .canais small {
+    color: #0e16218c;
+    font-size: 0.72rem;
+    word-break: break-word;
+  }
+
+  .conversa {
+    background: var(--branco);
+    border-radius: 24px;
+    padding: 18px;
+    transform: rotate(1.2deg);
+    box-shadow: 0 40px 80px -30px #0e162166;
+  }
+  .conversa-topo {
+    border-bottom: 1px solid var(--borda);
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    display: flex;
+  }
+  .conversa-topo img {
+    background: var(--escuro-1);
+    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    padding: 6px;
+  }
+  .conversa-topo div {
+    flex: 1;
+  }
+  .conversa-topo strong {
+    font-size: 0.94rem;
+    display: block;
+  }
+  .conversa-topo div span {
+    color: #157a3a;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    display: inline-flex;
+  }
+  .conversa-topo i {
+    background: #22c55e;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+  }
+  .mono {
+    font-family: var(--fonte-mono);
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+  }
+
+  .mensagens {
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 2px;
+    display: flex;
+  }
+  .mensagens p {
+    max-width: 88%;
+    padding: 10px 14px;
+    font-size: 0.87rem;
+    line-height: 1.45;
+  }
+  .cliente {
+    color: var(--texto);
+    background: #d3f4f6;
+    border-radius: 16px 16px 4px;
+    align-self: flex-end;
+  }
+  .equipe {
+    background: var(--gelo);
+    border-radius: 16px 16px 16px 4px;
+    align-self: flex-start;
+  }
+  .digitando {
+    background: var(--gelo);
+    border-radius: 16px;
+    align-self: flex-start;
+    gap: 4px;
+    display: flex;
+    padding: 12px 14px !important;
+  }
+  .digitando i {
+    background: #8797a8;
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+    animation: 1.2s ease-in-out infinite pulo;
+  }
+  .digitando i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .digitando i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes pulo {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+    30% {
+      transform: translateY(-4px);
+    }
+  }
+
+  .campo {
+    border: 1px solid var(--borda);
+    color: #52657a;
+    border-radius: 14px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px 10px 14px;
+    font-size: 0.84rem;
+    display: flex;
+    transition: border-color 0.2s;
+  }
+  .campo:hover {
+    border-color: var(--ciano);
+  }
+  .campo b {
+    background: var(--texto);
+    width: 32px;
+    height: 32px;
+    color: var(--branco);
+    border-radius: 10px;
+    place-items: center;
+    font-size: 0.8rem;
+    display: grid;
+  }
+
+  @media (max-width: 1080px) {
+    .painel {
+      grid-template-columns: 1fr;
+      padding: 44px 32px;
+    }
+    .conversa {
+      max-width: 460px;
+      transform: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .painel {
+      border-radius: 24px;
+      padding: 32px 18px;
+    }
+    .canais {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

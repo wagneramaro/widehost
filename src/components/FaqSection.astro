@@ -1,0 +1,160 @@
+---
+import { HOME_FAQS, SITE } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  items?: { q: string; a: string }[];
+}
+
+const {
+  eyebrow = 'Dúvidas frequentes',
+  heading = 'Perguntas frequentes sobre hospedagem.',
+  items = HOME_FAQS,
+} = Astro.props;
+---
+
+<section class="secao faq" id="duvidas">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-lateral" data-revelar>
+        <span class="olho">{eyebrow}</span>
+        <h2 class="titulo-secao">{heading}</h2>
+        <p class="sub-secao">
+          Não achou a sua? Pergunta pra gente, a resposta vem de uma pessoa de verdade.
+        </p>
+        <a
+          href={SITE.whatsappLink('Olá! Tenho uma dúvida sobre a hospedagem da Wide Host.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="faq-card-wa"
+        >
+          <strong>Fale com a equipe</strong>
+          <span>WhatsApp {SITE.phoneDisplay} · seg. a sáb., 7h às 22h →</span>
+        </a>
+      </div>
+
+      <div class="faq-lista" data-revelar>
+        {items.map((item, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>
+              <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="faq-q">{item.q}</span>
+              <span class="faq-mais" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--branco);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .faq-lateral {
+    position: sticky;
+    top: 110px;
+  }
+  .faq-card-wa {
+    margin-top: 28px;
+    display: grid;
+    gap: 4px;
+    padding: 20px 22px;
+    background: var(--gelo-2);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .faq-card-wa:hover {
+    border-color: var(--ciano);
+    transform: translateY(-2px);
+  }
+  .faq-card-wa strong {
+    font-size: 1rem;
+  }
+  .faq-card-wa span {
+    color: var(--ciano-escuro);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .faq-lista {
+    display: grid;
+    gap: 10px;
+  }
+  .faq-item {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .faq-item[open] {
+    border-color: #43c9d480;
+    box-shadow: 0 18px 40px -28px #0e162140;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-num {
+    font-family: var(--fonte-mono);
+    font-size: 0.78rem;
+    color: var(--ciano-escuro);
+    background: var(--gelo);
+    padding: 4px 8px;
+    border-radius: 8px;
+    flex: none;
+  }
+  .faq-q {
+    flex: 1;
+  }
+  .faq-mais {
+    font-size: 1.35rem;
+    color: var(--texto-suave);
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  .faq-item[open] .faq-mais {
+    transform: rotate(45deg);
+    color: var(--ciano-escuro);
+  }
+  .faq-a {
+    padding: 0 22px 20px 64px;
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .faq-lateral {
+      position: static;
+    }
+    .faq-a {
+      padding: 0 20px 18px 20px;
+    }
+  }
+</style>

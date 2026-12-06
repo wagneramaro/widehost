@@ -1,0 +1,254 @@
+---
+import { SITE } from '../data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface ProductOffer {
+  name: string;
+  price: string;
+  url?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  productSchema?: {
+    name: string;
+    description: string;
+    offers: ProductOffer[];
+  };
+  serviceSchema?: {
+    name: string;
+    description: string;
+    serviceType: string;
+    priceRange?: string;
+  };
+  pageType?: 'WebPage' | 'ContactPage' | 'AboutPage' | 'FAQPage';
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = SITE.ogImage,
+  ogType = 'website',
+  noindex = false,
+  breadcrumbs = [],
+  faqs = [],
+  productSchema,
+  serviceSchema,
+  pageType = 'WebPage',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+const logoUrl = new URL(SITE.logo, SITE.url).toString();
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: `${SITE.url}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: logoUrl,
+  },
+  email: SITE.email,
+  telephone: SITE.phoneE164,
+  foundingDate: SITE.foundingYear,
+  areaServed: 'BR',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.phoneE164,
+      email: SITE.email,
+      contactType: 'customer support',
+      availableLanguage: ['Portuguese'],
+      areaServed: 'BR',
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.phoneE164,
+      email: SITE.email,
+      contactType: 'sales',
+      availableLanguage: ['Portuguese'],
+      areaServed: 'BR',
+    },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  inLanguage: 'pt-BR',
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': pageType,
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'pt-BR',
+  isPartOf: {
+    '@id': `${SITE.url}/#website`,
+  },
+  about: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: b.name,
+          item: new URL(b.url, SITE.url).toString(),
+        })),
+      }
+    : null;
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      }
+    : null;
+
+const productJsonLd = productSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: productSchema.name,
+      description: productSchema.description,
+      image: ogImageUrl,
+      brand: {
+        '@type': 'Brand',
+        name: SITE.name,
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: SITE.ratingValue,
+        reviewCount: SITE.reviewCount,
+        bestRating: '5',
+        worstRating: '1',
+      },
+      offers: productSchema.offers.map((offer) => ({
+        '@type': 'Offer',
+        name: offer.name,
+        price: offer.price,
+        priceCurrency: 'BRL',
+        url: offer.url ? new URL(offer.url, SITE.url).toString() : canonicalUrl,
+        availability: 'https://schema.org/InStock',
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'BR',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 7,
+          returnFees: 'https://schema.org/FreeReturn',
+        },
+      })),
+    }
+  : null;
+
+const serviceJsonLd = serviceSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: serviceSchema.name,
+      description: serviceSchema.description,
+      serviceType: serviceSchema.serviceType,
+      provider: {
+        '@id': `${SITE.url}/#organization`,
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'Brasil',
+      },
+      ...(serviceSchema.priceRange ? { priceRange: serviceSchema.priceRange } : {}),
+    }
+  : null;
+
+const schemas = [
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  productJsonLd,
+  serviceJsonLd,
+  faqSchema,
+].filter(Boolean);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+<meta name="theme-color" content="#43C9D4" />
+<meta name="author" content={SITE.name} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="pt-BR" href={canonicalUrl} />
+<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- JSON-LD Structured Data -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

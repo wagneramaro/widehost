@@ -1,0 +1,716 @@
+---
+import { HOSTING_PLANS, SITE } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+}
+
+const {
+  eyebrow = 'Hospedagem WordPress e Node.js',
+  heading = 'Planos de hospedagem para cada momento do seu site.',
+  subtitle = 'Preço em real, sem fidelidade e com 7 dias de garantia. Quando o seu site crescer, é só trocar de plano.',
+} = Astro.props;
+---
+
+<section class="secao planos" id="planos" data-ciclo="mensal">
+  <div class="brilho" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cabeca-secao centro" data-revelar>
+      <span class="olho">{eyebrow}</span>
+      <h2 class="titulo-secao">{heading}</h2>
+      <p class="sub-secao">{subtitle}</p>
+
+      <div class="ciclo" role="group" aria-label="Ciclo de pagamento">
+        <button type="button" data-ciclo-btn="mensal" aria-pressed="true">Mensal</button>
+        <button type="button" data-ciclo-btn="anual" aria-pressed="false">
+          Anual <span>16% off</span>
+        </button>
+      </div>
+
+      <p class="prova">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <strong>5,0 no Google</strong> · servidores no Brasil com NVMe e LiteSpeed
+      </p>
+    </div>
+
+    <div class="grade" data-revelar>
+      {HOSTING_PLANS.map((plan) => (
+        <article class:list={['plano', { destaque: plan.destaque }]}>
+          {plan.badge && <span class="faixa">{plan.badge}</span>}
+          <h3>Plano {plan.nome}</h3>
+          <p class="descricao">{plan.descricao}</p>
+
+          <div class="valor mensal">
+            <div class="preco">
+              <span class="moeda">R$</span>
+              <strong>{plan.mensal.inteiro}</strong>
+              <span class="resto">
+                <span class="centavos">{plan.mensal.centavos}</span>
+                <span class="periodo">/mês</span>
+              </span>
+            </div>
+            <p class="cobranca">Cobrado mensalmente</p>
+          </div>
+
+          <div class="valor anual">
+            <div class="preco">
+              <span class="moeda">R$</span>
+              <strong>{plan.anual.inteiro}</strong>
+              <span class="resto">
+                <span class="centavos">{plan.anual.centavos}</span>
+                <span class="periodo">/mês</span>
+              </span>
+            </div>
+            <p class="cobranca">
+              <s>R$ {plan.mensal.inteiro}{plan.mensal.centavos}</s> · {plan.anual.total} cobrado por ano
+            </p>
+          </div>
+
+          <a
+            href={SITE.whatsappLink(`Olá! Quero contratar o Plano ${plan.nome} (mensal) da Wide Host.`)}
+            data-mensal={SITE.whatsappLink(`Olá! Quero contratar o Plano ${plan.nome} (mensal) da Wide Host.`)}
+            data-anual={SITE.whatsappLink(`Olá! Quero contratar o Plano ${plan.nome} (anual com 16% off) da Wide Host.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={['botao', plan.destaque ? 'botao-primario sobre-escuro' : 'botao-primario']}
+          >
+            Contratar {plan.nome}
+          </a>
+
+          <p class="grupo">Recursos</p>
+          <ul>
+            {plan.recursos.map((rec) => (
+              <li>{rec}</li>
+            ))}
+          </ul>
+
+          <p class="grupo">Plugins premium</p>
+          <ul class="plugins">
+            {plan.plugins.map((pl) => (
+              <li class:list={[{ fora: !pl.incluso }]}>
+                <span class="plugin-icone" aria-hidden="true">
+                  {pl.icone === 'rocket' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#F56640" stroke-width="2" width="22" height="22"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                  )}
+                  {pl.icone === 'litespeed' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#1D6C90" stroke-width="2" width="22" height="22"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  )}
+                  {pl.icone === 'elementor' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#92003B" stroke-width="2" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 8v8m4-8h3m-3 4h3m-3 4h3"/></svg>
+                  )}
+                </span>
+                <span class="plugin-nome">{pl.nome}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Guarantees bar -->
+    <ul class="garantias" data-revelar>
+      <li>
+        <span class="garantia-icone" aria-hidden="true">✓</span>
+        <div><strong>7 dias de garantia</strong>Cancele e receba o reembolso.</div>
+      </li>
+      <li>
+        <span class="garantia-icone" aria-hidden="true">✓</span>
+        <div><strong>Sem fidelidade</strong>Fique enquanto fizer sentido.</div>
+      </li>
+      <li>
+        <span class="garantia-icone" aria-hidden="true">✓</span>
+        <div><strong>Pix, cartão ou boleto</strong>Pague como preferir.</div>
+      </li>
+      <li>
+        <span class="garantia-icone" aria-hidden="true">✓</span>
+        <div><strong>{SITE.sla} de SLA</strong>Disponibilidade garantida.</div>
+      </li>
+      <li>
+        <span class="garantia-icone" aria-hidden="true">✓</span>
+        <div><strong>Migração grátis</strong>Feita pela equipe em até 24h.</div>
+      </li>
+    </ul>
+
+    <!-- Full comparison table -->
+    <details class="comparar" data-revelar>
+      <summary>
+        Comparar todos os recursos dos planos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Recurso</th>
+              {HOSTING_PLANS.map((p) => (
+                <th scope="col" class:list={[{ realce: p.destaque }]}>
+                  {p.nome}
+                  <small>R$ {p.mensal.inteiro}{p.mensal.centavos}/mês</small>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grupo-linha"><th colspan="5">Recursos do plano</th></tr>
+            <tr>
+              <th scope="row">Memória RAM</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}>{p.specs.memoria}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Espaço em disco NVMe</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}>{p.specs.disco}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Transferência</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}>{p.specs.transferencia}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Contas de e-mail</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}>{p.specs.emails}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Sites</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}>{p.specs.sites}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Acesso ao terminal</th>
+              {HOSTING_PLANS.map((p) => (
+                <td class:list={[{ realce: p.destaque }]}>
+                  {p.specs.terminal ? <span class="sim">✓</span> : <span class="nao">—</span>}
+                </td>
+              ))}
+            </tr>
+
+            <tr class="grupo-linha"><th colspan="5">Plugins premium originais</th></tr>
+            <tr>
+              <th scope="row">WP Rocket</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}><span class="sim">✓</span></td>)}
+            </tr>
+            <tr>
+              <th scope="row">LiteSpeed Cache</th>
+              {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}><span class="sim">✓</span></td>)}
+            </tr>
+            <tr>
+              <th scope="row">Elementor PRO</th>
+              {HOSTING_PLANS.map((p) => (
+                <td class:list={[{ realce: p.destaque }]}>
+                  {p.specs.elementorPro ? <span class="sim">✓</span> : <span class="nao">—</span>}
+                </td>
+              ))}
+            </tr>
+
+            <tr class="grupo-linha"><th colspan="5">Servidor, segurança e atendimento</th></tr>
+            {[
+              'Discos NVMe PCIe Gen 4',
+              'LiteSpeed Web Server & CloudLinux',
+              'Bancos de dados MySQL ilimitados',
+              'Painel cPanel em português',
+              'Certificado SSL grátis',
+              'Antimalware e firewall ativo',
+              'Backup de cortesia (últimos 7 dias)',
+              'Migração grátis em até 24h',
+              'Suporte humano (WhatsApp, e-mail e ticket)',
+            ].map((item) => (
+              <tr>
+                <th scope="row">{item}</th>
+                {HOSTING_PLANS.map((p) => <td class:list={[{ realce: p.destaque }]}><span class="sim">✓</span></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="duvida">
+      Ainda em dúvida? <a href="/#qual-plano">Descubra o plano ideal em 5 perguntas</a> ou
+      <a href={SITE.whatsappLink('Olá! Estou em dúvida sobre qual plano da Wide Host escolher.')} target="_blank" rel="noopener noreferrer">fale com a gente no WhatsApp</a>.
+    </p>
+
+    <div class="sob-medida" data-revelar>
+      <div>
+        <strong>Site com muitos acessos?</strong>
+        <p>Para lançamentos e projetos de alto tráfego, temos planos com recursos dedicados e ambiente gerenciado pela equipe Wide Host.</p>
+      </div>
+      <div class="sob-medida-acoes">
+        <a href="/hospedagem-alto-trafego/" class="botao botao-primario">Ver alto tráfego</a>
+        <a
+          href={SITE.whatsappLink('Olá! Tenho um projeto de alto tráfego / lançamento e quero falar com um especialista Wide Host.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="botao botao-contorno"
+        >
+          Falar com um especialista
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const sec = document.querySelector('#planos');
+    if (!sec) return;
+    const btns = sec.querySelectorAll('[data-ciclo-btn]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ciclo = btn.dataset.cicloBtn;
+        sec.dataset.ciclo = ciclo;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        sec.querySelectorAll('[data-mensal]').forEach((a) => {
+          a.href = a.dataset[ciclo];
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .planos {
+    background: var(--branco);
+    overflow: hidden;
+  }
+  .brilho {
+    pointer-events: none;
+    background: radial-gradient(at top, #43c9d426, transparent 65%);
+    width: 900px;
+    height: 500px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .ciclo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    gap: 4px;
+    margin-top: 26px;
+    padding: 5px;
+    display: inline-flex;
+  }
+  .ciclo button {
+    color: var(--texto-suave);
+    border-radius: 10px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+  }
+  .ciclo button[aria-pressed='true'] {
+    background: var(--escuro-1);
+    color: var(--branco);
+  }
+  .ciclo span {
+    background: var(--musgo);
+    color: var(--noite);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .prova {
+    color: var(--texto-suave);
+    margin-top: 16px;
+    font-size: 0.9rem;
+  }
+  .prova strong {
+    color: var(--texto);
+  }
+  .estrelas {
+    color: var(--laranja);
+    letter-spacing: 2px;
+  }
+
+  .grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    display: grid;
+  }
+  .plano {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    flex-direction: column;
+    padding: 30px 22px 26px;
+    display: flex;
+    position: relative;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .plano:hover {
+    box-shadow: var(--sombra);
+    transform: translateY(-3px);
+  }
+  .plano.destaque {
+    color: var(--branco);
+    background: radial-gradient(circle at 100% 0%, #43c9d438, transparent 55%),
+      linear-gradient(180deg, var(--escuro-2), var(--escuro-1));
+    border: 2px solid var(--ciano);
+    box-shadow: 0 40px 80px -36px #1a2533b3;
+  }
+  .plano.destaque .descricao,
+  .plano.destaque .cobranca,
+  .plano.destaque .periodo,
+  .plano.destaque .grupo {
+    color: #ffffffa8;
+  }
+  .plano.destaque .grupo {
+    border-top-color: #ffffff24;
+  }
+  .plano.destaque li::before {
+    background-color: #43c9d433;
+    color: var(--ciano);
+  }
+  .plano.destaque .plugin-icone {
+    background: #fffffff5;
+    border-color: transparent;
+  }
+  .faixa {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ciano);
+    color: var(--noite);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    position: absolute;
+    top: -12px;
+    left: 22px;
+    box-shadow: 0 8px 20px -6px #43c9d4b3;
+  }
+  .plano h3 {
+    font-size: 1.25rem;
+  }
+  .descricao {
+    color: var(--texto-suave);
+    min-height: 2.9em;
+    margin: 8px 0 20px;
+    font-size: 0.88rem;
+  }
+
+  .valor.anual,
+  .planos[data-ciclo='anual'] .valor.mensal {
+    display: none;
+  }
+  .planos[data-ciclo='anual'] .valor.anual {
+    display: block;
+  }
+
+  .preco {
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 18px;
+    display: flex;
+  }
+  .moeda {
+    margin-top: 8px;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+  .preco strong {
+    letter-spacing: -0.04em;
+    font-size: 3.1rem;
+    line-height: 1;
+  }
+  .resto {
+    margin-top: 6px;
+    display: grid;
+  }
+  .centavos {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .periodo {
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+  }
+  .cobranca {
+    color: var(--texto-suave);
+    min-height: 2.5em;
+    margin: -10px 0 18px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .plano .botao {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .grupo {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    border-top: 1px dashed var(--borda);
+    margin: 20px 0 12px;
+    padding-top: 16px;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .plano ul {
+    gap: 9px;
+    font-size: 0.89rem;
+    list-style: none;
+    display: grid;
+  }
+  .plano li {
+    align-items: flex-start;
+    gap: 9px;
+    display: flex;
+  }
+  .plano li::before {
+    content: '✓';
+    background: #43c9d424;
+    color: var(--ciano-escuro);
+    border-radius: 6px;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+
+  .plugins {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .plugins li {
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .plugins li::before {
+    display: none;
+  }
+  .plugin-icone {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    box-shadow: 0 6px 16px -10px #0e162159;
+  }
+  .plugin-nome {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .plugins li.fora .plugin-icone {
+    box-shadow: none;
+    background: #f3f6f9;
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+  .plugins li.fora .plugin-nome {
+    color: #9aa9b8;
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  .garantias {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 28px;
+    list-style: none;
+    display: grid;
+  }
+  .garantias li {
+    color: var(--texto-suave);
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    display: flex;
+  }
+  .garantias li + li {
+    border-left: 1px solid var(--borda);
+  }
+  .garantias strong {
+    color: var(--texto);
+    font-size: 0.9rem;
+    display: block;
+  }
+  .garantia-icone {
+    color: #15803d;
+    background: #8bd42e2e;
+    border-radius: 11px;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-weight: 800;
+    display: grid;
+  }
+
+  .comparar {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    margin-top: 16px;
+  }
+  .comparar summary {
+    cursor: pointer;
+    color: var(--ciano-escuro);
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+  }
+  .comparar summary::-webkit-details-marker {
+    display: none;
+  }
+  .comparar summary svg {
+    width: 16px;
+    transition: transform 0.2s;
+  }
+  .comparar[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .comparar[open] summary {
+    border-bottom: 1px solid var(--borda);
+  }
+  .tabela-rolagem {
+    padding: 0 8px 12px;
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 700px;
+    font-size: 0.9rem;
+  }
+  thead th {
+    text-align: center;
+    vertical-align: bottom;
+    padding: 20px 14px 14px;
+    font-size: 1rem;
+  }
+  thead small {
+    color: var(--texto-suave);
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    display: block;
+  }
+  tbody th,
+  tbody td {
+    border-top: 1px solid var(--borda);
+    padding: 11px 14px;
+  }
+  tbody th {
+    text-align: left;
+    color: var(--texto);
+    font-weight: 400;
+  }
+  td {
+    text-align: center;
+    font-weight: 600;
+  }
+  .grupo-linha th {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    border-top: 0;
+    padding-top: 24px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .realce {
+    background: #43c9d412;
+  }
+  .sim {
+    width: 22px;
+    height: 22px;
+    color: var(--ciano-escuro);
+    background: #43c9d429;
+    border-radius: 50%;
+    place-items: center;
+    font-size: 0.75rem;
+    display: inline-grid;
+  }
+  .nao {
+    color: #9aa9b8;
+  }
+
+  .duvida {
+    text-align: center;
+    color: var(--texto-suave);
+    margin-top: 24px;
+    font-size: 0.95rem;
+  }
+  .duvida a {
+    color: var(--ciano-escuro);
+    text-underline-offset: 3px;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .sob-medida {
+    border-radius: var(--raio);
+    background: #43c9d40f;
+    border: 1px dashed #1d6c9066;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 32px;
+    margin-top: 18px;
+    padding: 26px 28px;
+    display: flex;
+  }
+  .sob-medida strong {
+    font-size: 1.1rem;
+  }
+  .sob-medida p {
+    color: var(--texto-suave);
+    max-width: 560px;
+    margin-top: 4px;
+    font-size: 0.94rem;
+  }
+  .sob-medida-acoes {
+    flex-wrap: wrap;
+    gap: 10px;
+    display: flex;
+  }
+
+  @media (max-width: 1100px) {
+    .grade,
+    .garantias {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .garantias li + li {
+      border-left: 0;
+    }
+    .garantias li {
+      border-bottom: 1px solid var(--borda);
+    }
+  }
+  @media (max-width: 640px) {
+    .grade,
+    .garantias {
+      grid-template-columns: 1fr;
+    }
+    .descricao {
+      min-height: 0;
+    }
+  }
+</style>
