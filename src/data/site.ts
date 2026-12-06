@@ -24,205 +24,233 @@ export const SITE = {
   reviewCount: '248',
 };
 
-export interface HostingPlan {
+export const SERVER_SPECS = {
+  cpu: '16 x vCores',
+  datacenter: 'São Paulo (Ascenty SP3 / SP4 / Matrix)',
+  panel: 'DirectAdmin',
+  os: 'AlmaLinux 8 ou AlmaLinux 9',
+  disk: '300 GB SSD',
+  ram: '16 GB RAM',
+  link: '150 Mbps',
+  managed: 'Sim (100% gerenciado)',
+  php: 'PHP 7.* e 8.*',
+  webServer: 'Apache',
+  database: 'MySQL',
+  backup: 'Diário',
+};
+
+export interface StoragePlan {
   id: string;
   nome: string;
+  gb: number;
+  desconto: number;
+  precoInteiro: string;
+  precoCentavos: string;
+  precoFormatado: string;
+  precoRaw: string;
   descricao: string;
   destaque?: boolean;
   badge?: string;
-  mensal: { inteiro: string; centavos: string; raw: string };
-  anual: { inteiro: string; centavos: string; total: string; raw: string };
-  recursos: string[];
-  plugins: { nome: string; icone: string; incluso: boolean }[];
-  specs: {
-    memoria: string;
-    disco: string;
-    transferencia: string;
-    emails: string;
-    sites: string;
-    terminal: boolean;
-    wpRocket: boolean;
-    litespeed: boolean;
-    elementorPro: boolean;
-  };
+  featured?: boolean;
+  emails: string;
+  sites: string;
 }
 
-export const HOSTING_PLANS: HostingPlan[] = [
+export const ALL_STORAGE_PLANS: StoragePlan[] = [
   {
-    id: 'basico',
-    nome: 'Básico',
-    descricao: 'Para sites começando, com poucos acessos.',
-    mensal: { inteiro: '29', centavos: ',90', raw: '29.90' },
-    anual: { inteiro: '25', centavos: ',11', total: 'R$ 301,39', raw: '25.11' },
-    recursos: [
-      '512 MB de memória',
-      '10 GB NVMe',
-      'Transferência ilimitada',
-      '5 contas de e-mail',
-      '1 site',
-    ],
-    plugins: [
-      { nome: 'WP Rocket', icone: 'rocket', incluso: true },
-      { nome: 'LiteSpeed', icone: 'litespeed', incluso: true },
-      { nome: 'Elementor PRO', icone: 'elementor', incluso: false },
-    ],
-    specs: {
-      memoria: '512 MB',
-      disco: '10 GB',
-      transferencia: 'Ilimitada',
-      emails: '5',
-      sites: '1',
-      terminal: false,
-      wpRocket: true,
-      litespeed: true,
-      elementorPro: false,
-    },
+    id: '5gb',
+    nome: '5 GB',
+    gb: 5,
+    desconto: 0,
+    precoInteiro: '14',
+    precoCentavos: ',95',
+    precoFormatado: '14,95',
+    precoRaw: '14.95',
+    descricao: 'Ideal para landing pages, portfólios e sites institucionais leves.',
+    featured: true,
+    emails: 'Até 5 contas',
+    sites: '1 site',
   },
   {
-    id: 'intermediario',
-    nome: 'Intermediário',
-    descricao: 'Para projetos em fase de crescimento.',
+    id: '10gb',
+    nome: '10 GB',
+    gb: 10,
+    desconto: 0,
+    precoInteiro: '29',
+    precoCentavos: ',90',
+    precoFormatado: '29,90',
+    precoRaw: '29.90',
+    descricao: 'Perfeito para sites WordPress, blogs e empresas em início de operação.',
+    featured: true,
+    emails: 'Até 10 contas',
+    sites: 'Até 2 sites',
+  },
+  {
+    id: '15gb',
+    nome: '15 GB',
+    gb: 15,
+    desconto: 0,
+    precoInteiro: '44',
+    precoCentavos: ',85',
+    precoFormatado: '44,85',
+    precoRaw: '44.85',
+    descricao: 'Espaço extra para sites com mais imagens, catálogos e e-mails.',
+    emails: 'Até 15 contas',
+    sites: 'Até 3 sites',
+  },
+  {
+    id: '20gb',
+    nome: '20 GB',
+    gb: 20,
+    desconto: 10,
+    precoInteiro: '53',
+    precoCentavos: ',80',
+    precoFormatado: '53,80',
+    precoRaw: '53.80',
+    descricao: 'Para projetos em crescimento com 10% de desconto progressivo.',
     destaque: true,
-    badge: '★ Mais escolhido',
-    mensal: { inteiro: '49', centavos: ',90', raw: '49.90' },
-    anual: { inteiro: '41', centavos: ',57', total: 'R$ 498,85', raw: '41.57' },
-    recursos: [
-      '768 MB de memória',
-      '20 GB NVMe',
-      'Transferência ilimitada',
-      '10 contas de e-mail',
-      '1 site',
-      'Acesso ao terminal',
-    ],
-    plugins: [
-      { nome: 'WP Rocket', icone: 'rocket', incluso: true },
-      { nome: 'LiteSpeed', icone: 'litespeed', incluso: true },
-      { nome: 'Elementor PRO', icone: 'elementor', incluso: true },
-    ],
-    specs: {
-      memoria: '768 MB',
-      disco: '20 GB',
-      transferencia: 'Ilimitada',
-      emails: '10',
-      sites: '1',
-      terminal: true,
-      wpRocket: true,
-      litespeed: true,
-      elementorPro: true,
-    },
+    badge: '★ Mais escolhido · 10% OFF',
+    featured: true,
+    emails: 'Até 20 contas',
+    sites: 'Até 4 sites',
   },
   {
-    id: 'avancado',
-    nome: 'Avançado',
-    descricao: 'Para projetos grandes que pedem mais estrutura.',
-    mensal: { inteiro: '79', centavos: ',90', raw: '79.90' },
-    anual: { inteiro: '67', centavos: ',11', total: 'R$ 805,39', raw: '67.11' },
-    recursos: [
-      '1 GB de memória',
-      '50 GB NVMe',
-      'Transferência ilimitada',
-      '25 contas de e-mail',
-      '3 sites',
-      'Acesso ao terminal',
-    ],
-    plugins: [
-      { nome: 'WP Rocket', icone: 'rocket', incluso: true },
-      { nome: 'LiteSpeed', icone: 'litespeed', incluso: true },
-      { nome: 'Elementor PRO', icone: 'elementor', incluso: true },
-    ],
-    specs: {
-      memoria: '1 GB',
-      disco: '50 GB',
-      transferencia: 'Ilimitada',
-      emails: '25',
-      sites: '3',
-      terminal: true,
-      wpRocket: true,
-      litespeed: true,
-      elementorPro: true,
-    },
+    id: '25gb',
+    nome: '25 GB',
+    gb: 25,
+    desconto: 10,
+    precoInteiro: '68',
+    precoCentavos: ',75',
+    precoFormatado: '68,75',
+    precoRaw: '68.75',
+    descricao: 'Mais espaço SSD com 10% de desconto para sites corporativos e lojas.',
+    emails: 'Até 25 contas',
+    sites: 'Até 5 sites',
   },
   {
-    id: 'especial',
-    nome: 'Especial',
-    descricao: 'Para projetos consolidados com muitos acessos.',
-    mensal: { inteiro: '149', centavos: ',90', raw: '149.90' },
-    anual: { inteiro: '125', centavos: ',16', total: 'R$ 1.510,99', raw: '125.16' },
-    recursos: [
-      '2 GB de memória',
-      '100 GB NVMe',
-      'Transferência ilimitada',
-      '50 contas de e-mail',
-      '4 sites',
-      'Acesso ao terminal',
-    ],
-    plugins: [
-      { nome: 'WP Rocket', icone: 'rocket', incluso: true },
-      { nome: 'LiteSpeed', icone: 'litespeed', incluso: true },
-      { nome: 'Elementor PRO', icone: 'elementor', incluso: true },
-    ],
-    specs: {
-      memoria: '2 GB',
-      disco: '100 GB',
-      transferencia: 'Ilimitada',
-      emails: '50',
-      sites: '4',
-      terminal: true,
-      wpRocket: true,
-      litespeed: true,
-      elementorPro: true,
-    },
+    id: '50gb',
+    nome: '50 GB',
+    gb: 50,
+    desconto: 15,
+    precoInteiro: '127',
+    precoCentavos: ',10',
+    precoFormatado: '127,10',
+    precoRaw: '127.10',
+    descricao: 'Para projetos grandes, agências e e-commerces com 15% de desconto.',
+    badge: '15% OFF',
+    featured: true,
+    emails: 'Até 50 contas',
+    sites: 'Até 10 sites',
+  },
+  {
+    id: '60gb',
+    nome: '60 GB',
+    gb: 60,
+    desconto: 15,
+    precoInteiro: '152',
+    precoCentavos: ',49',
+    precoFormatado: '152,49',
+    precoRaw: '152.49',
+    descricao: 'Amplo armazenamento SSD para múltiplos domínios e caixas de e-mail.',
+    emails: 'Até 60 contas',
+    sites: 'Até 12 sites',
+  },
+  {
+    id: '80gb',
+    nome: '80 GB',
+    gb: 80,
+    desconto: 15,
+    precoInteiro: '203',
+    precoCentavos: ',30',
+    precoFormatado: '203,30',
+    precoRaw: '203.30',
+    descricao: 'Alta capacidade SSD com 15% de desconto e backup diário incluso.',
+    emails: 'Até 80 contas',
+    sites: 'Até 15 sites',
+  },
+  {
+    id: '100gb',
+    nome: '100 GB',
+    gb: 100,
+    desconto: 20,
+    precoInteiro: '239',
+    precoCentavos: ',20',
+    precoFormatado: '239,20',
+    precoRaw: '239.20',
+    descricao: 'Para operações consolidadas e agências com 20% de desconto.',
+    emails: 'Até 100 contas',
+    sites: 'Até 20 sites',
+  },
+  {
+    id: '150gb',
+    nome: '150 GB',
+    gb: 150,
+    desconto: 25,
+    precoInteiro: '336',
+    precoCentavos: ',40',
+    precoFormatado: '336,40',
+    precoRaw: '336.40',
+    descricao: 'Máximo custo-benefício com 25% de desconto para grandes volumes de dados.',
+    emails: 'Ilimitado',
+    sites: 'Até 30 sites',
+  },
+  {
+    id: '200gb',
+    nome: '200 GB',
+    gb: 200,
+    desconto: 25,
+    precoInteiro: '448',
+    precoCentavos: ',50',
+    precoFormatado: '448,50',
+    precoRaw: '448.50',
+    descricao: 'Nossa maior faixa de espaço SSD (200 GB) com 25% de desconto e gestão dedicada.',
+    emails: 'Ilimitado',
+    sites: 'Ilimitados',
   },
 ];
+
+export const FEATURED_PLANS = ALL_STORAGE_PLANS.filter((p) => p.featured);
 
 export const HOME_FAQS = [
   {
     q: 'Vou ter suporte?',
-    a: 'Sim! Um de nossos maiores diferenciais é o suporte humano ao cliente. Nossa equipe técnica está pronta para ajudar na configuração, otimização e escolha do servidor ideal na Wide Host, via WhatsApp (32) 99916-0395, e-mail e ticket.',
+    a: 'Sim! Um de nossos maiores diferenciais é o suporte humano ao cliente. Nossa equipe técnica gerencia o servidor e ajuda na configuração, migração e otimização via WhatsApp (32) 99916-0395 e e-mail contato@widehost.com.br.',
   },
   {
     q: 'Qual o melhor plano para o meu site?',
-    a: 'O melhor plano varia de acordo com o momento do seu projeto. Em cada plano você confere todos os recursos inclusos e, se ainda ficar em dúvida, pode usar nosso guia de 5 perguntas ou chamar nossa equipe no WhatsApp.',
+    a: 'Nossos planos escalam de 5 GB (R$ 14,95/mês) até 200 GB (R$ 448,50/mês) com descontos progressivos de até 25%. Você paga exatamente pelo espaço SSD que precisa e pode fazer upgrade a qualquer momento.',
   },
   {
-    q: 'Quais as configurações dos servidores da Wide Host?',
-    a: 'Utilizamos servidores corporativos Dell em datacenter Tier III no Brasil (São Paulo), equipados com processadores AMD EPYC, discos SSD NVMe PCIe Gen 4, CloudLinux e LiteSpeed Web Server para máxima velocidade e estabilidade.',
+    q: 'Quais as configurações do servidor dedicado da Wide Host?',
+    a: 'Operamos em servidor dedicado em São Paulo (Datacenter Ascenty SP3 / SP4 / Matrix) com 16 x vCores, 16 GB de memória RAM, 300 GB SSD, link de 150 Mbps, sistema operacional AlmaLinux 8 / AlmaLinux 9, painel DirectAdmin, Apache, MySQL, PHP 7.* e 8.* e backup diário.',
   },
   {
-    q: 'Como vocês ajudam meu site a ficar mais rápido?',
-    a: 'Nossa infraestrutura já nasce otimizada para velocidade com NVMe e LiteSpeed, e nossa equipe técnica ajuda na configuração de cache e otimização de performance sem custo adicional em todos os planos.',
+    q: 'Qual painel de controle é utilizado?',
+    a: 'Utilizamos o DirectAdmin, um painel moderno, ultraleve e em português para gerenciar arquivos, bancos MySQL, versões de PHP (7.* e 8.*), certificados SSL e contas de e-mail com muito menos consumo de recursos.',
   },
   {
-    q: 'Quais plugins premium estão inclusos?',
-    a: 'O LiteSpeed Cache e o WP Rocket originais estão inclusos em todos os planos. A partir do plano Intermediário, você também conta com licença original do Elementor PRO sem pagar nada a mais.',
+    q: 'Os backups são feitos todos os dias?',
+    a: 'Sim! Todos os planos contam com backup diário automático diretamente na nossa infraestrutura em São Paulo, garantindo segurança para seus arquivos, bancos MySQL e e-mails.',
   },
   {
-    q: 'A hospedagem serve para WordPress e Node.js?',
-    a: 'Sim! Pelo Setup Node.js App no cPanel você cria sua aplicação, instala pacotes com npm e mantém APIs e bots rodando. O acesso ao terminal está disponível a partir do plano Intermediário. Para n8n ou cargas dedicadas, oferecemos nossa VPS n8n.',
+    q: 'Quais versões de PHP e banco de dados estão disponíveis?',
+    a: 'Suportamos múltiplas versões do PHP (7.* e 8.*), servidor web Apache otimizado e bancos de dados MySQL, prontos para WordPress, lojas virtuais, sistemas sob medida e aplicações modernas.',
   },
   {
     q: 'A migração do meu site é grátis?',
-    a: 'Sim. Nossa equipe realiza a migração completa de arquivos, banco de dados e e-mails em até 24 horas, sem custo e sem tirar o seu site do ar. O domínio só é apontado depois que você aprovar.',
+    a: 'Sim. Nossa equipe realiza a migração completa de arquivos, banco de dados MySQL e e-mails em até 24 horas, sem custo e sem tirar o seu site do ar. O domínio só é apontado depois que você aprovar.',
   },
   {
     q: 'Posso cancelar se não gostar?',
     a: 'Pode! Não exigimos fidelidade e oferecemos 7 dias de garantia incondicional com reembolso integral. O pagamento pode ser feito via Pix, cartão de crédito ou boleto.',
   },
   {
-    q: 'Tem desconto no plano anual?',
-    a: 'Sim! No ciclo anual você economiza 16% em relação ao valor mensal. O plano Básico, por exemplo, sai por apenas R$ 25,11/mês (R$ 301,39 cobrado anualmente).',
-  },
-  {
-    q: 'Qual a diferença entre hospedagem de sites e VPS?',
-    a: 'Na hospedagem compartilhada NVMe o ambiente já vem pronto com cPanel, LiteSpeed e plugins premium para você focar no seu site. Na VPS, você tem CPU, RAM e NVMe reservados com liberdade total para rodar n8n, Docker, APIs e agentes de IA.',
-  },
-  {
-    q: 'Quando vale a pena migrar para uma VPS?',
-    a: 'Quando o projeto exige recursos isolados dedicados, processos contínuos 24/7 ou softwares específicos como n8n, Evolution API e agentes de IA. Nossa equipe ajuda a dimensionar a VPS ideal para você.',
+    q: 'Como funciona o desconto progressivo dos planos?',
+    a: 'Quanto maior o espaço contratado, maior o desconto automático: 10% OFF em 20 GB e 25 GB, 15% OFF em 50 GB, 60 GB e 80 GB, 20% OFF em 100 GB e 25% OFF em 150 GB e 200 GB.',
   },
   {
     q: 'E se o meu site crescer?',
-    a: 'Você pode fazer upgrade de plano a qualquer momento sem perder dados nem tirar o site do ar. Para lançamentos e alto tráfego, montamos servidores dedicados sob medida.',
+    a: 'Você pode subir de faixa (por exemplo, de 10 GB para 20 GB, 50 GB ou 100 GB) sem perder dados e sem tirar o site do ar — é só pedir no WhatsApp.',
   },
 ];
 
@@ -239,47 +267,47 @@ export const TESTIMONIALS = [
     name: 'Rafael Costa',
     time: 'duas semanas atrás',
     role: 'Gestor de Tráfego',
-    text: 'Migramos 4 páginas de lançamento para a Wide Host e o tempo de carregamento caiu de 3,8s para 0,7s. O connect rate das campanhas subiu na mesma semana.',
+    text: 'Migramos nossas páginas para o servidor em São Paulo da Wide Host e a diferença de velocidade foi imediata. O painel DirectAdmin é super rápido e o suporte resolve na hora.',
   },
   {
     initials: 'AM',
     name: 'Amanda Mendes',
     time: 'um mês atrás',
     role: 'Agência Web & WordPress',
-    text: 'Ter WP Rocket e Elementor PRO originais inclusos + suporte humano de verdade no WhatsApp economiza horas da nossa equipe toda semana.',
+    text: 'Começamos no plano de 20 GB e já escalamos para 100 GB com 20% de desconto. Ter backup diário, PHP 8 e atendimento humano no WhatsApp faz toda diferença.',
   },
 ];
 
 export const COMPARISON_ROWS = [
   {
-    tema: 'Servidor',
+    tema: 'Datacenter',
     comum: 'Muitas vezes fora do Brasil, longe de quem acessa o seu site',
-    widehost: 'Servidores no Brasil, perto dos seus visitantes com menor ping',
+    widehost: 'São Paulo (Ascenty SP3 / SP4 / Matrix), menor ping no Brasil',
   },
   {
-    tema: 'Velocidade',
-    comum: 'Disco e servidor web genéricos, otimização por sua conta',
-    widehost: 'NVMe PCIe Gen 4 + LiteSpeed, com a equipe ajudando a otimizar',
+    tema: 'Servidor',
+    comum: 'Ambiente superlotado sem gerenciamento técnico dedicado',
+    widehost: 'Servidor dedicado 16 vCores, 16 GB RAM, SSD, AlmaLinux 8/9 e gerenciamento ativo',
   },
   {
-    tema: 'Plugins',
-    comum: 'WP Rocket e Elementor PRO pagos à parte em dólar',
-    widehost: 'WP Rocket e LiteSpeed Cache inclusos; Elementor PRO a partir do Intermediário',
+    tema: 'Painel & Stack',
+    comum: 'Painéis pesados e versões antigas de PHP sem opção de troca',
+    widehost: 'DirectAdmin leve e rápido, Apache, MySQL e seletor PHP 7.* e 8.*',
   },
   {
-    tema: 'Cobrança',
-    comum: 'Preço em dólar, com câmbio e IOF surpresa na fatura',
-    widehost: 'Preço fixo em real, cobrança mensal ou anual e sem fidelidade',
+    tema: 'Preços e Escala',
+    comum: 'Preço em dólar ou planos engessados com saltos caros',
+    widehost: 'A partir de R$ 14,95/mês (5 GB a 200 GB) com até 25% de desconto progressivo',
   },
   {
-    tema: 'Migração',
-    comum: 'Você mesmo copia arquivos, banco de dados e e-mails',
-    widehost: 'Feita pela equipe Wide Host, grátis, em até 24h e sem sair do ar',
+    tema: 'Backup',
+    comum: 'Cobrado à parte ou realizado apenas uma vez por semana',
+    widehost: 'Backup diário automático incluso em todos os planos',
   },
   {
     tema: 'Suporte',
     comum: 'Robô, respostas prontas e links de tutorial genéricos',
-    widehost: 'Gente de verdade no WhatsApp (32) 99916-0395, chat e ticket',
+    widehost: 'Gente de verdade no WhatsApp (32) 99916-0395 e contato@widehost.com.br',
   },
 ];
 
@@ -288,7 +316,7 @@ export const VPS_N8N_PLANS = [
     nome: 'VPS n8n Start',
     descricao: 'Ideal para automações essenciais, webhooks e primeiros agentes de IA.',
     preco: '89,00',
-    specs: ['2 vCPUs AMD EPYC', '4 GB RAM DDR4', '40 GB SSD NVMe', 'n8n pré-instalado com SSL', 'IPv4 dedicado no Brasil', 'Backup semanal automático'],
+    specs: ['2 vCPUs dedicadas', '4 GB RAM DDR4', '40 GB SSD', 'n8n pré-instalado com SSL', 'Datacenter São Paulo (Ascenty)', 'Backup diário automático'],
   },
   {
     nome: 'VPS n8n Pro',
@@ -296,36 +324,36 @@ export const VPS_N8N_PLANS = [
     badge: '★ Mais escolhido',
     descricao: 'Para agências e operações com múltiplos fluxos, WhatsApp API e IA 24/7.',
     preco: '149,00',
-    specs: ['4 vCPUs AMD EPYC', '8 GB RAM DDR4', '80 GB SSD NVMe', 'n8n + Docker + Portainer prontos', 'IPv4 dedicado no Brasil', 'Backup diário automático'],
+    specs: ['4 vCPUs dedicadas', '8 GB RAM DDR4', '80 GB SSD', 'n8n + Docker + Portainer prontos', 'Datacenter São Paulo (Ascenty)', 'Backup diário automático'],
   },
   {
     nome: 'VPS n8n Scale',
     descricao: 'Alta capacidade para filas pesadas, bancos vetoriais e múltiplos clientes.',
     preco: '269,00',
-    specs: ['6 vCPUs AMD EPYC', '16 GB RAM DDR4', '160 GB SSD NVMe', 'n8n Queue Mode + Redis + Postgres', 'IPv4 dedicado no Brasil', 'Suporte prioritário Wide Host'],
+    specs: ['6 vCPUs dedicadas', '16 GB RAM DDR4', '160 GB SSD', 'n8n Queue Mode + Redis + Postgres', 'Datacenter São Paulo (Ascenty)', 'Suporte prioritário Wide Host'],
   },
 ];
 
 export const ALTO_TRAFEGO_PLANS = [
   {
-    nome: 'Cloud Launch 1',
-    descricao: 'Para páginas de captura, vendas e lançamentos de até 2.500 acessos simultâneos.',
-    preco: '249,90',
-    specs: ['4 vCPUs dedicadas', '8 GB RAM dedicada', '120 GB NVMe PCIe Gen 4', 'LiteSpeed Enterprise + LSCache', 'Monitoramento ativo no lançamento', 'WP Rocket + Elementor PRO inclusos'],
+    nome: 'Plano 100 GB · 20% OFF',
+    descricao: 'Para portais, e-commerces e projetos com alto volume de arquivos e acessos.',
+    preco: '239,20',
+    specs: ['100 GB de espaço SSD', '20% de desconto aplicado', 'Servidor 16 vCores em São Paulo (Ascenty)', 'DirectAdmin + Apache + MySQL + PHP 7.*/8.*', 'Backup diário automático', 'Gerenciamento e suporte prioritário'],
   },
   {
-    nome: 'Cloud Launch 2',
+    nome: 'Plano 150 GB · 25% OFF',
     destaque: true,
-    badge: '★ Recomendado',
-    descricao: 'Para grandes lançamentos, e-commerces WooCommerce e portais de notícias.',
-    preco: '449,90',
-    specs: ['8 vCPUs dedicadas', '16 GB RAM dedicada', '240 GB NVMe PCIe Gen 4', 'LiteSpeed Enterprise + Redis Object Cache', 'Engenheiro de plantão no WhatsApp', 'Backup diário + Staging dedicado'],
+    badge: '★ Recomendado · 25% OFF',
+    descricao: 'Para grandes lançamentos, agências e operações intensivas em mídia.',
+    preco: '336,40',
+    specs: ['150 GB de espaço SSD', '25% de desconto aplicado', 'Servidor 16 vCores em São Paulo (Ascenty)', 'DirectAdmin + Apache + MySQL + PHP 7.*/8.*', 'Backup diário + migração assistida', 'Suporte direto no WhatsApp'],
   },
   {
-    nome: 'Servidor Sob Medida',
-    descricao: 'Cluster customizado para operações críticas com picos extremos de tráfego.',
-    preco: 'Sob consulta',
-    specs: ['CPU e RAM escaláveis sob demanda', 'Balanceamento de carga + Cloudflare', 'Banco de dados isolado', 'SLA 99,9% em contrato', 'Migração assistida completa', 'Gerenciamento 100% pela Wide Host'],
+    nome: 'Plano 200 GB · 25% OFF',
+    descricao: 'Nossa maior faixa SSD (200 GB) ou servidor dedicado exclusivo sob medida.',
+    preco: '448,50',
+    specs: ['200 GB de espaço SSD', '25% de desconto aplicado', 'AlmaLinux 8/9 + 16 GB RAM + Link 150 Mbps', 'Gerenciamento 100% pela equipe Wide Host', 'Backup diário automático', 'Opção de servidor dedicado exclusivo'],
   },
 ];
 
@@ -334,7 +362,7 @@ export const EMAIL_PLANS = [
     nome: 'E-mail Essencial',
     descricao: 'Para profissionais autônomos e pequenas empresas começando com domínio próprio.',
     preco: '24,90',
-    specs: ['5 contas @suaempresa.com.br', '10 GB de espaço por conta', 'Webmail moderno + IMAP/SMTP', 'Antispam e antivírus corporativo', 'Configuração SPF, DKIM e DMARC'],
+    specs: ['5 contas @suaempresa.com.br', '10 GB de espaço SSD', 'Webmail moderno + IMAP/SMTP', 'Antispam e antivírus corporativo', 'Configuração SPF, DKIM e DMARC'],
   },
   {
     nome: 'E-mail Empresarial',
@@ -342,12 +370,12 @@ export const EMAIL_PLANS = [
     badge: '★ Mais escolhido',
     descricao: 'Para equipes que precisam de alta entregabilidade e mais espaço.',
     preco: '49,90',
-    specs: ['15 contas @suaempresa.com.br', '25 GB de espaço por conta', 'Webmail + sincronização mobile', 'Proteção avançada contra phishing', 'Migração assistida de caixas antigas'],
+    specs: ['15 contas @suaempresa.com.br', '25 GB de espaço SSD', 'Webmail + sincronização mobile', 'Proteção avançada contra phishing', 'Migração assistida de caixas antigas'],
   },
   {
     nome: 'E-mail Corporativo',
     descricao: 'Para empresas com alto volume de comunicação e múltiplas áreas.',
     preco: '99,90',
-    specs: ['40 contas @suaempresa.com.br', '50 GB de espaço por conta', 'Reputação de IP monitorada', 'Backup de caixas postais', 'Suporte prioritário no WhatsApp'],
+    specs: ['40 contas @suaempresa.com.br', '50 GB de espaço SSD', 'Reputação de IP monitorada', 'Backup diário de caixas postais', 'Suporte prioritário no WhatsApp'],
   },
 ];

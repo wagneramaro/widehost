@@ -1,44 +1,121 @@
 ---
-import { SITE } from '../data/site';
+import { SERVER_SPECS, SITE } from '../data/site';
 ---
 
 <section class="secao por-dentro escuro" id="tecnologia">
   <div class="container">
     <div class="cabeca-secao" data-revelar>
       <span class="olho">Por dentro da Wide Host</span>
-      <h2 class="titulo-secao">Infraestrutura de alta performance, explicada sem complicação.</h2>
-      <p class="sub-secao">Escolha um tema e veja o que roda por trás do seu site.</p>
+      <h2 class="titulo-secao">Nosso servidor dedicado em São Paulo, explicado sem complicação.</h2>
+      <p class="sub-secao">Veja a infraestrutura real que mantém seu site rápido, seguro e disponível todos os dias.</p>
     </div>
 
     <div class="lista-abas" role="tablist" aria-label="Tecnologia Wide Host" data-revelar>
-      <button type="button" role="tab" data-aba aria-selected="true" aria-controls="painel-perf" id="aba-perf">
-        Performance
+      <button type="button" role="tab" data-aba aria-selected="true" aria-controls="painel-infra" id="aba-infra">
+        Servidor Dedicado
       </button>
-      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-infra" id="aba-infra" tabindex="-1">
-        Estrutura
+      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-directadmin" id="aba-directadmin" tabindex="-1">
+        Painel DirectAdmin
       </button>
-      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-cpanel" id="aba-cpanel" tabindex="-1">
-        Painel cPanel
+      <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-perf" id="aba-perf" tabindex="-1">
+        Performance &amp; PHP
       </button>
       <button type="button" role="tab" data-aba aria-selected="false" aria-controls="painel-node" id="aba-node" tabindex="-1">
-        Node.js e automações
+        Automações &amp; IA
       </button>
     </div>
 
-    <!-- Tab 1: Performance -->
-    <div class="painel-tech" id="painel-perf" role="tabpanel" aria-labelledby="aba-perf" data-painel>
+    <!-- Tab 1: Servidor Dedicado (Real Specs!) -->
+    <div class="painel-tech" id="painel-infra" role="tabpanel" aria-labelledby="aba-infra" data-painel>
       <div class="tech-texto">
-        <h3>As notas que você acompanha, lá no alto</h3>
+        <h3>Servidor dedicado 16 vCores em São Paulo</h3>
         <p>
-          Seu cliente não vê o servidor, vê o site abrir. Com LiteSpeed, NVMe e a otimização que fazemos junto com você, o seu site vai bem onde importa: PageSpeed, GTmetrix e no connect rate dos seus anúncios.
+          Hardware corporativo dedicado no Brasil, localizado nos datacenters Ascenty SP3 / SP4 / Matrix em São Paulo, 100% gerenciado pela nossa equipe técnica.
         </p>
         <ul class="tech-lista">
-          <li>Notas altas no PageSpeed Insights e GTmetrix</li>
-          <li>Tela exibida em menos de 1 segundo</li>
-          <li>Connect rate maior: mais cliques do anúncio viram visitas</li>
+          <li><strong>Processamento:</strong> {SERVER_SPECS.cpu} + {SERVER_SPECS.ram}</li>
+          <li><strong>Armazenamento &amp; Rede:</strong> {SERVER_SPECS.disk} · Link {SERVER_SPECS.link}</li>
+          <li><strong>Sistema &amp; Painel:</strong> {SERVER_SPECS.os} · {SERVER_SPECS.panel}</li>
+          <li><strong>Stack &amp; Segurança:</strong> {SERVER_SPECS.webServer}, {SERVER_SPECS.database}, {SERVER_SPECS.php} · Backup {SERVER_SPECS.backup}</li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Painel DirectAdmin →</button>
+      </div>
+      <div class="tech-card infra-card">
+        <img
+          src="/img/datacenter-widehost.jpg"
+          alt="Servidor Dedicado Wide Host em São Paulo Ascenty SP3 SP4 Matrix"
+          width="640"
+          height="360"
+          loading="lazy"
+          class="dc-img"
+        />
+        <div class="specs-grid">
+          <div><span>Servidor</span><strong>{SERVER_SPECS.cpu}</strong></div>
+          <div><span>Memória</span><strong>{SERVER_SPECS.ram}</strong></div>
+          <div><span>Disco</span><strong>{SERVER_SPECS.disk}</strong></div>
+          <div><span>Link</span><strong>{SERVER_SPECS.link}</strong></div>
+          <div><span>Datacenter</span><strong>SP · Ascenty / Matrix</strong></div>
+          <div><span>Sistema</span><strong>AlmaLinux 8 / 9</strong></div>
+          <div><span>Painel</span><strong>{SERVER_SPECS.panel}</strong></div>
+          <div><span>Backup</span><strong>{SERVER_SPECS.backup}</strong></div>
+          <div><span>Gerenciamento</span><strong>Sim · Ativo</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: DirectAdmin -->
+    <div class="painel-tech" id="painel-directadmin" role="tabpanel" aria-labelledby="aba-directadmin" data-painel hidden>
+      <div class="tech-texto">
+        <h3>Painel DirectAdmin: leve, rápido e descomplicado</h3>
+        <p>
+          Gerencie domínios, arquivos, bancos MySQL, versões de PHP (7.* e 8.*), certificados SSL e contas de e-mail em uma interface moderna que consome menos recursos do servidor.
+        </p>
+        <ul class="tech-lista">
+          <li>Seletor instantâneo de versão PHP 7.* e PHP 8.*</li>
+          <li>Gerenciador de arquivos, bancos MySQL e phpMyAdmin</li>
+          <li>Contas de e-mail @seudominio com webmail</li>
+          <li>Backup diário e certificados SSL em poucos cliques</li>
+        </ul>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Performance &amp; PHP →</button>
+      </div>
+      <div class="tech-card cpanel-mock">
+        <div class="cp-search">DirectAdmin · Pesquisar funções... ( / )</div>
+        <div class="cp-group">
+          <p>Gerenciamento de Conta</p>
+          <div class="cp-grid">
+            <span class="cp-item destaque">Seletor PHP 7.* / 8.*</span>
+            <span class="cp-item destaque">Bancos MySQL</span>
+            <span class="cp-item destaque">Backup Diário</span>
+          </div>
+        </div>
+        <div class="cp-group">
+          <p>Servidor &amp; Ferramentas</p>
+          <div class="cp-grid">
+            <span class="cp-item">Apache &amp; .htaccess</span>
+            <span class="cp-item">SSL Let's Encrypt</span>
+            <span class="cp-item">Contas de E-mail</span>
+            <span class="cp-item">Gerenciador de Arquivos</span>
+            <span class="cp-item">Cron Jobs</span>
+            <span class="cp-item">Instalador WordPress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Performance -->
+    <div class="painel-tech" id="painel-perf" role="tabpanel" aria-labelledby="aba-perf" data-painel hidden>
+      <div class="tech-texto">
+        <h3>Baixa latência no Brasil e notas lá no alto</h3>
+        <p>
+          Com datacenter em São Paulo (Ascenty SP3 / SP4 / Matrix), SSD rápido, Apache afinado e PHP 8, seu site responde na hora no PageSpeed e melhora o retorno dos seus anúncios.
+        </p>
+        <ul class="tech-lista">
+          <li>Datacenter em São Paulo: ping reduzido em todo o Brasil</li>
+          <li>Apache + MySQL + PHP 7.* e 8.* otimizados</li>
+          <li>AlmaLinux 8 / 9 com estabilidade corporativa</li>
           <li>Otimização feita junto com a equipe Wide Host</li>
         </ul>
-        <button type="button" class="btn-proximo" data-proximo>Próximo: Estrutura →</button>
+        <button type="button" class="btn-proximo" data-proximo>Próximo: Automações &amp; IA →</button>
       </div>
       <div class="tech-card">
         <div class="card-topo">
@@ -54,121 +131,48 @@ import { SITE } from '../data/site';
         </div>
         <div class="vitals">
           <div>
-            <span>GTmetrix</span>
-            <strong>A+ · 100%</strong>
+            <span>Datacenter</span>
+            <strong>São Paulo · BR</strong>
           </div>
           <div>
             <span>Exibição (LCP)</span>
             <strong>0,7s · Bom</strong>
           </div>
           <div>
-            <span>Bloqueio (TBT)</span>
-            <strong>18ms · Bom</strong>
+            <span>Link</span>
+            <strong>150 Mbps</strong>
           </div>
         </div>
-        <small class="nota-card">Resultado real de um site otimizado hospedado na Wide Host.</small>
+        <small class="nota-card">Resultado de site otimizado na infraestrutura Wide Host em São Paulo.</small>
       </div>
     </div>
 
-    <!-- Tab 2: Estrutura -->
-    <div class="painel-tech" id="painel-infra" role="tabpanel" aria-labelledby="aba-infra" data-painel hidden>
-      <div class="tech-texto">
-        <h3>Servidores Dell em datacenter Tier III</h3>
-        <p>
-          Hardware corporativo de verdade, no Brasil, perto dos seus visitantes. Monitoramento 24/7 e isolamento completo de recursos com CloudLinux.
-        </p>
-        <ul class="tech-lista">
-          <li>Processadores AMD EPYC de alta frequência</li>
-          <li>Discos corporativos Dell NVMe PCIe Gen 4</li>
-          <li>CloudLinux: recursos isolados por conta</li>
-          <li>Datacenter Tier III no estado de São Paulo</li>
-        </ul>
-        <button type="button" class="btn-proximo" data-proximo>Próximo: Painel cPanel →</button>
-      </div>
-      <div class="tech-card infra-card">
-        <img
-          src="/img/datacenter-widehost.jpg"
-          alt="Datacenter Tier III com servidores NVMe da Wide Host no Brasil"
-          width="640"
-          height="360"
-          loading="lazy"
-          class="dc-img"
-        />
-        <div class="infra-stats">
-          <div><strong>{SITE.sla}</strong><span>SLA Garantido</span></div>
-          <div><strong>Tier III</strong><span>São Paulo · BR</span></div>
-          <div><strong>NVMe Gen 4</strong><span>AMD EPYC</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab 3: cPanel -->
-    <div class="painel-tech" id="painel-cpanel" role="tabpanel" aria-labelledby="aba-cpanel" data-painel hidden>
-      <div class="tech-texto">
-        <h3>cPanel em português, do jeito que você já conhece</h3>
-        <p>
-          O painel de controle mais usado do mundo para gerenciar sites. Arquivos, bancos de dados, e-mails e aplicações Node.js em um só lugar.
-        </p>
-        <ul class="tech-lista">
-          <li>Gerenciador de arquivos e phpMyAdmin</li>
-          <li>Bancos de dados MySQL ilimitados</li>
-          <li>E-mails @seudominio com webmail profissional</li>
-          <li>Instalador automático WordPress &amp; staging</li>
-        </ul>
-        <button type="button" class="btn-proximo" data-proximo>Próximo: Node.js e automações →</button>
-      </div>
-      <div class="tech-card cpanel-mock">
-        <div class="cp-search">Pesquisar funções no cPanel... ( / )</div>
-        <div class="cp-group">
-          <p>Arquivos &amp; Backup</p>
-          <div class="cp-grid">
-            <span class="cp-item">Uso do disco</span>
-            <span class="cp-item">JetBackup 7 dias</span>
-            <span class="cp-item">Git™ Version Control</span>
-          </div>
-        </div>
-        <div class="cp-group">
-          <p>Software &amp; Performance</p>
-          <div class="cp-grid">
-            <span class="cp-item destaque">WordPress Manager</span>
-            <span class="cp-item destaque">LiteSpeed Cache</span>
-            <span class="cp-item destaque">Setup Node.js App</span>
-            <span class="cp-item">Softaculous Apps</span>
-            <span class="cp-item">Trabalhos Cron</span>
-            <span class="cp-item">Contas de E-mail</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab 4: Node.js & IA -->
+    <!-- Tab 4: Automações & IA -->
     <div class="painel-tech" id="painel-node" role="tabpanel" aria-labelledby="aba-node" data-painel hidden>
       <div class="tech-texto">
-        <h3>Aplicações Node.js e automações com IA</h3>
+        <h3>Sites com IA e automações rodando 24/7</h3>
         <p>
-          Bots, integrações, webhooks e rotinas automáticas também rodam na Wide Host. Crie a aplicação Node.js pelo cPanel, instale os pacotes e deixe rodando.
+          Publique projetos criados no Claude, ChatGPT ou Lovable na hospedagem SSD ou rode fluxos ilimitados no n8n em nossa VPS no Brasil.
         </p>
         <ul class="tech-lista">
-          <li>Aplicações Node.js criadas diretamente pelo cPanel</li>
-          <li>Instalação de pacotes com npm</li>
-          <li>Acesso ao terminal a partir do plano Intermediário</li>
+          <li>Publicação rápida de landing pages e sites estáticos</li>
+          <li>Compatível com PHP 7.* / 8.*, WordPress e APIs</li>
+          <li>Backup diário e SSL automático</li>
           <li>Precisa de n8n dedicado? <a href="/vps-n8n/" class="link-ciano">Conheça a VPS n8n →</a></li>
         </ul>
-        <button type="button" class="btn-proximo" data-proximo>Voltar ao início: Performance →</button>
+        <button type="button" class="btn-proximo" data-proximo>Voltar ao início: Servidor Dedicado →</button>
       </div>
       <div class="tech-card terminal-mock">
         <div class="term-bar">
           <i></i><i></i><i></i>
-          <span>Terminal · ~/automacao</span>
+          <span>Wide Host · AlmaLinux 9 · São Paulo</span>
         </div>
-        <pre><code>~/automacao $ npm install
-<span class="t-ok">✓ pacotes instalados em 2.1s</span>
-
-~/automacao $ node index.js
-<span class="t-ok">✓ automação conectada na Wide Host</span>
-<span class="t-cy">▸ nova venda recebida → enviando para a planilha</span>
-<span class="t-cy">▸ lead do formulário → enviando para o CRM</span>
-<span class="t-dim">Setup Node.js App · automacao · rodando 24/7</span></code></pre>
+        <pre><code>$ widehost status --server
+<span class="t-ok">✓ CPU: 16 x vCores · RAM: 16 GB</span>
+<span class="t-ok">✓ Disco: 300 GB SSD · Link: 150 Mbps</span>
+<span class="t-cy">▸ Datacenter: Ascenty SP3 / SP4 / Matrix</span>
+<span class="t-cy">▸ Stack: DirectAdmin · Apache · MySQL · PHP 8</span>
+<span class="t-ok">✓ Backup diário: concluído hoje</span></code></pre>
       </div>
     </div>
   </div>
@@ -245,7 +249,7 @@ import { SITE } from '../data/site';
 
   .painel-tech {
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 1fr 1.08fr;
     gap: 44px;
     align-items: center;
   }
@@ -266,7 +270,7 @@ import { SITE } from '../data/site';
     display: grid;
     gap: 11px;
     margin-bottom: 28px;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
   .tech-lista li {
     display: flex;
@@ -300,6 +304,41 @@ import { SITE } from '../data/site';
     padding: 28px;
     box-shadow: var(--sombra-forte);
   }
+  .infra-card {
+    padding: 16px;
+  }
+  .dc-img {
+    width: 100%;
+    border-radius: 16px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .specs-grid div {
+    background: #ffffff0a;
+    border: 1px solid #ffffff14;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .specs-grid span {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #ffffff80;
+  }
+  .specs-grid strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.86rem;
+    color: var(--ciano);
+  }
+
   .card-topo {
     display: flex;
     justify-content: space-between;
@@ -378,38 +417,6 @@ import { SITE } from '../data/site';
     color: #ffffff70;
   }
 
-  .infra-card {
-    padding: 16px;
-  }
-  .dc-img {
-    width: 100%;
-    border-radius: 16px;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .infra-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .infra-stats div {
-    background: #ffffff08;
-    border: 1px solid #ffffff12;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: center;
-  }
-  .infra-stats strong {
-    display: block;
-    color: var(--ciano);
-    font-size: 1.05rem;
-  }
-  .infra-stats span {
-    font-size: 0.76rem;
-    color: #ffffff90;
-  }
-
   .cpanel-mock {
     display: grid;
     gap: 18px;
@@ -483,17 +490,13 @@ import { SITE } from '../data/site';
   .t-cy {
     color: var(--ciano);
   }
-  .t-dim {
-    color: #ffffff6e;
-  }
 
   @media (max-width: 960px) {
     .painel-tech {
       grid-template-columns: 1fr;
     }
-    .gauges {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .gauges,
+    .specs-grid,
     .cp-grid {
       grid-template-columns: repeat(2, 1fr);
     }

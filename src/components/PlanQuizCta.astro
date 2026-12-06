@@ -1,11 +1,11 @@
 ---
-import { HOSTING_PLANS, SITE } from '../data/site';
+import { FEATURED_PLANS, SITE } from '../data/site';
 
 const resultadosJson = JSON.stringify(
-  HOSTING_PLANS.map((p) => ({
+  FEATURED_PLANS.map((p) => ({
     nome: p.nome,
-    preco: `${p.mensal.inteiro}${p.mensal.centavos}`,
-    link: SITE.whatsappLink(`Olá! Quero contratar o Plano ${p.nome} da Wide Host.`),
+    preco: p.precoFormatado,
+    link: SITE.whatsappLink(`Olá! Quero contratar o Plano ${p.nome} (R$ ${p.precoFormatado}/mês) da Wide Host.`),
   }))
 );
 ---
@@ -90,10 +90,11 @@ const resultadosJson = JSON.stringify(
         <!-- Step 5 -->
         <fieldset data-etapa hidden>
           <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i></div>
-          <legend><span>Pergunta 5 de 5</span>Vai usar Elementor PRO ou acesso ao terminal?</legend>
+          <legend><span>Pergunta 5 de 5</span>Quanto espaço em disco SSD você estima usar?</legend>
           <div class="opcoes">
-            <button type="button" class="opcao" data-minimo="1" data-motivo="Elementor PRO original e acesso ao terminal inclusos">Sim, preciso de um dos dois <span>→</span></button>
-            <button type="button" class="opcao" data-minimo="0" data-motivo="">Não, ou ainda não sei <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="0" data-motivo="Plano 5 GB a 10 GB com ótimo custo-benefício">Até 10 GB (sites e landing pages) <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="2" data-motivo="Plano 20 GB com 10% de desconto progressivo">De 15 GB a 25 GB (sites e e-mails) <span>→</span></button>
+            <button type="button" class="opcao" data-minimo="3" data-motivo="Plano 50 GB+ com 15% a 25% de desconto">50 GB ou mais (agência / portal) <span>→</span></button>
           </div>
           <button type="button" class="voltar" data-voltar>← Voltar</button>
         </fieldset>
@@ -142,17 +143,17 @@ const resultadosJson = JSON.stringify(
 
       let nome, preco, link;
       if (sobMedida) {
-        nome = 'Alto tráfego';
-        preco = 'R$ 249,90';
+        nome = 'Alto tráfego (100 GB a 200 GB)';
+        preco = 'R$ 239,20';
         link = '/hospedagem-alto-trafego/';
-        motivos.splice(0, motivos.length, 'Estrutura dedicada para picos de acesso e lançamentos', 'Nossa equipe monta o servidor de acordo com a sua necessidade');
+        motivos.splice(0, motivos.length, '20% a 25% de desconto progressivo em SSD', 'Servidor 16 vCores em São Paulo com gerenciamento completo');
       } else {
         nome = planos[indice].nome;
         preco = `R$ ${planos[indice].preco}`;
         link = planos[indice].link;
       }
       if (!motivos.length) motivos.push('Todos os recursos essenciais com o melhor custo');
-      motivos.push('Plugins premium, backup 7 dias e SSL inclusos');
+      motivos.push('DirectAdmin, PHP 7.*/8.*, backup diário e SSL inclusos');
 
       resultado.querySelector('[data-nome]').textContent = sobMedida ? nome : `Plano ${nome}`;
       resultado.querySelector('[data-preco]').textContent = preco;

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
-import { SITE } from '../data/site';
+import { SERVER_SPECS, SITE } from '../data/site';
 ---
 
 <BaseLayout
@@ -49,14 +49,14 @@ import { SITE } from '../data/site';
     <div class="container">
       <div class="cards-3" data-revelar>
         <article class="card-box">
-          <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">{SITE.sla}</strong>
-          <h2 style="font-size:1.15rem;margin:8px 0;">SLA Garantido</h2>
-          <p style="color:var(--texto-suave);font-size:.92rem;">Monitoramento contínuo 24/7 em datacenter Tier III no Brasil com redundância de energia e rede.</p>
+          <strong style="font-size:2.1rem;color:var(--ciano-escuro);display:block;">{SERVER_SPECS.cpu}</strong>
+          <h2 style="font-size:1.15rem;margin:8px 0;">Servidor Dedicado SP</h2>
+          <p style="color:var(--texto-suave);font-size:.92rem;">{SERVER_SPECS.datacenter} · {SERVER_SPECS.ram} · {SERVER_SPECS.disk} · Link {SERVER_SPECS.link}.</p>
         </article>
         <article class="card-box">
-          <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">&lt; 1s</strong>
-          <h2 style="font-size:1.15rem;margin:8px 0;">Foco em Velocidade</h2>
-          <p style="color:var(--texto-suave);font-size:.92rem;">Discos NVMe PCIe Gen 4, processadores AMD EPYC e LiteSpeed otimizados para Core Web Vitals.</p>
+          <strong style="font-size:2.1rem;color:var(--ciano-escuro);display:block;">{SERVER_SPECS.panel}</strong>
+          <h2 style="font-size:1.15rem;margin:8px 0;">Stack Gerenciado</h2>
+          <p style="color:var(--texto-suave);font-size:.92rem;">{SERVER_SPECS.os}, {SERVER_SPECS.webServer}, {SERVER_SPECS.database}, {SERVER_SPECS.php} e backup {SERVER_SPECS.backup.toLowerCase()}.</p>
         </article>
         <article class="card-box">
           <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">5,0 ★</strong>

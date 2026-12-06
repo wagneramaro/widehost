@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import FeaturesAndComparison from '../components/FeaturesAndComparison.astro';
 import SupportSection from '../components/SupportSection.astro';
-import { HOSTING_PLANS, SITE } from '../data/site';
+import { ALL_STORAGE_PLANS, SITE } from '../data/site';
 ---
 
 <BaseLayout
@@ -15,9 +15,9 @@ import { HOSTING_PLANS, SITE } from '../data/site';
     { name: 'Hospedagem de Sites NVMe', url: '/hospedagem-de-sites/' },
   ]}
   productSchema={{
-    name: 'Hospedagem de Sites NVMe Wide Host',
-    description: 'Hospedagem cPanel com SSD NVMe no Brasil, LiteSpeed, backups e SSL grátis.',
-    offers: HOSTING_PLANS.map((p) => ({ name: `Plano ${p.nome}`, price: p.mensal.raw, url: '/hospedagem-de-sites/#planos' })),
+    name: 'Hospedagem de Sites SSD Wide Host',
+    description: 'Hospedagem DirectAdmin SSD em São Paulo (Ascenty SP3/SP4/Matrix) de 5 GB a 200 GB com backup diário e SSL grátis.',
+    offers: ALL_STORAGE_PLANS.map((p) => ({ name: `Plano ${p.nome}`, price: p.precoRaw, url: '/hospedagem-de-sites/#planos' })),
   }}
 >
   <section class="subhero">
