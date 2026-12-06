@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { EMAIL_PLANS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="E-mail Profissional @suaempresa.com.br | Wide Host"
+  description="Crie contas de e-mail profissional @suaempresa.com.br com alta entregabilidade, SPF/DKIM/DMARC configurados, antispam e suporte humano da Wide Host."
+  canonicalPath="/email-profissional/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'E-mail Profissional', url: '/email-profissional/' },
+  ]}
+  productSchema={{
+    name: 'E-mail Profissional Wide Host',
+    description: 'Contas de e-mail corporativo com domínio próprio, webmail e proteção antispam.',
+    offers: EMAIL_PLANS.map((p) => ({
+      name: p.nome,
+      price: p.preco.replace(',', '.'),
+      url: '/email-profissional/#planos-email',
+    })),
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>E-mail Profissional</span>
+      </nav>
+      <div style="max-width:740px;">
+        <span class="olho">E-mail Corporativo</span>
+        <h1>Seu e-mail com o nome da sua empresa.</h1>
+        <p class="lead">
+          Passe mais credibilidade em cada proposta e garanta que suas mensagens cheguem na caixa de entrada com SPF, DKIM e DMARC configurados pela nossa equipe.
+        </p>
+        <div class="subhero-acoes">
+          <a href="#planos-email" class="botao botao-primario">Ver planos de e-mail →</a>
+          <a href={SITE.whatsappLink('Olá! Quero contratar E-mail Profissional na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="planos-email">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Planos de E-mail</span>
+        <h2 class="titulo-secao">Escolha o plano ideal para a sua equipe.</h2>
+      </div>
+      <div class="cards-3" data-revelar>
+        {EMAIL_PLANS.map((plan) => (
+          <article class:list={['card-box', { destaque: plan.destaque }]} style="display:flex;flex-direction:column;">
+            {plan.badge && <span style="font-size:.72rem;font-weight:800;color:var(--ciano);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">{plan.badge}</span>}
+            <h3 style="font-size:1.35rem;">{plan.nome}</h3>
+            <p style="margin:10px 0 20px;font-size:.92rem;opacity:.85;">{plan.descricao}</p>
+            <div style="font-size:2.3rem;font-weight:800;margin-bottom:20px;">
+              R$ {plan.preco}<span style="font-size:.9rem;font-weight:500;">/mês</span>
+            </div>
+            <ul style="list-style:none;display:grid;gap:10px;margin-bottom:26px;font-size:.92rem;flex:1;">
+              {plan.specs.map((s) => <li>✓ {s}</li>)}
+            </ul>
+            <a
+              href={SITE.whatsappLink(`Olá! Quero contratar o plano ${plan.nome} da Wide Host.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={['botao', plan.destaque ? 'botao-primario sobre-escuro' : 'botao-primario']}
+              style="width:100%;"
+            >
+              Contratar {plan.nome} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>

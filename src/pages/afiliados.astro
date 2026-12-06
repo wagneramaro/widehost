@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Programa de Afiliados: 30% de Comissão Recorrente | Wide Host"
+  description="Indique a hospedagem de alta performance da Wide Host para seus clientes e audiência e receba 30% de comissão recorrente todos os meses."
+  canonicalPath="/afiliados/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Programa de Afiliados', url: '/afiliados/' },
+  ]}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Programa de Afiliados</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Programa de Parceria Wide Host</span>
+          <h1>Indique uma vez. Receba todo mês.</h1>
+          <p class="lead">
+            Agências, desenvolvedores, gestores de tráfego e criadores de conteúdo ganham 30% de comissão recorrente enquanto o cliente indicado permanecer ativo na Wide Host.
+          </p>
+          <div class="subhero-acoes">
+            <a
+              href={SITE.whatsappLink('Olá! Quero me cadastrar no Programa de Afiliados da Wide Host (30% recorrente).')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="botao botao-primario"
+            >
+              Quero ser afiliado →
+            </a>
+          </div>
+        </div>
+        <div class="card-box destaque">
+          <span class="olho" style="color:var(--ciano);">Comissão recorrente</span>
+          <strong style="font-size:3rem;display:block;margin:8px 0;">30%</strong>
+          <p style="font-size:.94rem;">
+            Pagamentos mensais via Pix, acompanhamento transparente das indicações e migração grátis para todos os seus indicados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cards-3" data-revelar>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.3rem;">01 · Cadastre-se</strong>
+          <p style="color:var(--texto-suave);margin-top:8px;font-size:.93rem;">Chame nossa equipe no WhatsApp e receba seu link exclusivo de parceiro Wide Host.</p>
+        </article>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.3rem;">02 · Indique</strong>
+          <p style="color:var(--texto-suave);margin-top:8px;font-size:.93rem;">Recomende para clientes de sites, lançamentos ou automações n8n com confiança.</p>
+        </article>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.3rem;">03 · Receba via Pix</strong>
+          <p style="color:var(--texto-suave);margin-top:8px;font-size:.93rem;">Todo mês você recebe 30% recorrente das mensalidades dos clientes ativos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>

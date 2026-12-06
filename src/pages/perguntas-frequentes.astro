@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import PlanQuizCta from '../components/PlanQuizCta.astro';
+import { HOME_FAQS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Perguntas Frequentes | Wide Host"
+  description="Tire todas as suas dúvidas sobre planos de hospedagem NVMe, WordPress, plugins inclusos, migração gratuita, VPS n8n e suporte humano da Wide Host."
+  canonicalPath="/perguntas-frequentes/"
+  pageType="FAQPage"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Perguntas Frequentes', url: '/perguntas-frequentes/' },
+  ]}
+  faqs={HOME_FAQS}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Perguntas Frequentes</span>
+      </nav>
+      <div style="max-width:700px;">
+        <span class="olho">Central de Ajuda</span>
+        <h1>Perguntas frequentes sobre a Wide Host.</h1>
+        <p class="lead">
+          Respostas diretas sobre nossos servidores no Brasil, migração grátis, pagamentos e suporte. Precisa falar com alguém? Chame no WhatsApp {SITE.phoneDisplay}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection eyebrow="Todas as respostas" heading="Principais dúvidas dos nossos clientes." items={HOME_FAQS} />
+  <PlanQuizCta />
+</BaseLayout>

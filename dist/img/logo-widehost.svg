@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none" role="img" aria-label="Wide Host">
+  <defs>
+    <linearGradient id="wh-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#43C9D4"/>
+      <stop offset="100%" stop-color="#1D6C90"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon mark: geometric W-cloud / signal wings -->
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="url(#wh-grad)"/>
+  <path d="M9.5 16L14.2 28.5L20 18.2L25.8 28.5L30.5 16" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="12.5" r="2" fill="#A9D9EC"/>
+  <!-- Wordmark -->
+  <text x="48" y="29" font-family="Plus Jakarta Sans, Mont, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#1A2533">Wide<tspan fill="#1D6C90">Host</tspan></text>
+</svg>

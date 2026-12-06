@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+
+const caminhos = [
+  {
+    titulo: 'HTML / CSS / JS (Claude, ChatGPT, Gemini)',
+    desc: 'Exportou uma landing page ou site estático gerado por IA? Suba via Gerenciador de Arquivos ou Git no cPanel e publique com SSL em 2 minutos.',
+    tag: 'A partir do Plano Básico',
+  },
+  {
+    titulo: 'React, Vite, Astro ou Lovable',
+    desc: 'Conecte seu repositório GitHub ou suba a pasta dist/ direto no seu domínio próprio .com.br, sem cobrança em dólar por bandwidth.',
+    tag: 'Deploy via Git ou Upload',
+  },
+  {
+    titulo: 'Apps Node.js, APIs e Bots',
+    desc: 'Use o Setup Node.js App no cPanel com acesso ao terminal e npm install para rodar backends, webhooks e integrações 24/7.',
+    tag: 'A partir do Intermediário',
+  },
+];
+---
+
+<BaseLayout
+  title="Hospedagem para Sites e Apps feitos com IA | Wide Host"
+  description="Criou seu site ou app no Claude, ChatGPT, Lovable, Bolt ou Cursor? Publique na Wide Host em servidores no Brasil com domínio próprio, SSL e preço em real."
+  canonicalPath="/sites-com-ia/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Sites e Apps feitos com IA', url: '/sites-com-ia/' },
+  ]}
+  serviceSchema={{
+    name: 'Hospedagem para Sites e Apps com IA',
+    description: 'Publicação assistida para sites e aplicações criadas com Claude, ChatGPT, Lovable, GitHub e Node.js.',
+    serviceType: 'Web & App Hosting',
+    priceRange: 'A partir de R$ 29,90/mês',
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Sites e Apps com IA</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Claude · ChatGPT · Lovable · Node.js</span>
+          <h1>Criou com IA? Coloque no ar na Wide Host.</h1>
+          <p class="lead">
+            Tire seu projeto do preview e publique no seu domínio próprio com velocidade no Brasil, certificado SSL grátis, preço em real e suporte humano para ajudar no deploy.
+          </p>
+          <div class="subhero-acoes">
+            <a href="#planos" class="botao botao-primario">Ver planos <span class="seta">→</span></a>
+            <a href={SITE.whatsappLink('Olá! Criei um site/app com IA e quero publicar na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Pedir ajuda no deploy</a>
+          </div>
+        </div>
+        <div class="card-box destaque" style="font-family:var(--fonte-mono);font-size:.86rem;line-height:1.9;">
+          <div>$ git push widehost main</div>
+          <div style="color:#4ade80;">✓ Build verificado</div>
+          <div style="color:#4ade80;">✓ SSL Let's Encrypt ativo</div>
+          <div style="color:var(--ciano);">▸ Online em https://seuprojeto.com.br</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Como publicar</span>
+        <h2 class="titulo-secao">Um caminho simples para cada tipo de projeto.</h2>
+      </div>
+      <div class="cards-3" data-revelar>
+        {caminhos.map((c) => (
+          <article class="card-box">
+            <span style="font-size:.74rem;font-weight:700;color:var(--ciano-escuro);text-transform:uppercase;letter-spacing:.06em;">{c.tag}</span>
+            <h3 style="margin:10px 0 12px;font-size:1.2rem;">{c.titulo}</h3>
+            <p style="color:var(--texto-suave);font-size:.93rem;">{c.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PricingPlans eyebrow="Planos para Projetos de IA" heading="Publique pagando em real, sem surpresas em dólar." />
+  <SupportSection />
+</BaseLayout>

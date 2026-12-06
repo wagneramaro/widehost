@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Fale com a gente | Wide Host"
+  description="Entre em contato com a equipe da Wide Host via WhatsApp (32) 99916-0395 ou e-mail contato@widehost.com.br. Atendimento humano para hospedagem, migração e VPS."
+  canonicalPath="/contato/"
+  pageType="ContactPage"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Contato', url: '/contato/' },
+  ]}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Contato</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Atendimento Humano</span>
+          <h1>Fale com a nossa equipe.</h1>
+          <p class="lead">
+            Dúvidas sobre planos, migração gratuita, VPS n8n ou projetos de alto tráfego? Fale direto com quem entende do seu site.
+          </p>
+
+          <div class="contatos-lista">
+            <a href={SITE.whatsappLink('Olá! Gostaria de falar com a equipe da Wide Host.')} target="_blank" rel="noopener noreferrer" class="card-box contato-item">
+              <span class="tag-ch">WhatsApp Comercial &amp; Suporte</span>
+              <strong>{SITE.phoneDisplay}</strong>
+              <span>Seg. a sáb., das 7h às 22h · Chamar agora →</span>
+            </a>
+
+            <a href={`mailto:${SITE.email}`} class="card-box contato-item">
+              <span class="tag-ch">E-mail Oficial</span>
+              <strong>{SITE.email}</strong>
+              <span>Atendimento técnico e financeiro 24h →</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="card-box form-contato" id="form-contato" data-wa={SITE.whatsappBase}>
+          <h2 style="font-size:1.35rem;margin-bottom:6px;">Envie uma mensagem rápida</h2>
+          <p style="color:var(--texto-suave);font-size:.88rem;margin-bottom:18px;">
+            Preencha abaixo e inicie o atendimento já com o contexto no WhatsApp da Wide Host.
+          </p>
+
+          <label>
+            Seu nome
+            <input type="text" name="nome" required placeholder="Como podemos te chamar?" />
+          </label>
+          <label>
+            Seu e-mail
+            <input type="email" name="email" required placeholder="voce@suaempresa.com.br" />
+          </label>
+          <label>
+            Assunto
+            <select name="assunto">
+              <option value="Escolher plano de hospedagem">Escolher plano de hospedagem</option>
+              <option value="Migração gratuita">Migração gratuita</option>
+              <option value="VPS para n8n">VPS para n8n</option>
+              <option value="Alto tráfego / Lançamento">Alto tráfego / Lançamento</option>
+              <option value="Domínio / E-mail / SSL">Domínio / E-mail / SSL</option>
+              <option value="Suporte técnico">Suporte técnico</option>
+            </select>
+          </label>
+          <label>
+            Mensagem
+            <textarea name="mensagem" rows="4" required placeholder="Conte um pouco sobre o seu site ou projeto..."></textarea>
+          </label>
+          <button type="submit" class="botao botao-primario" style="width:100%;">
+            Enviar pelo WhatsApp →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('form-contato')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const msg = `Olá, Wide Host! Meu nome é ${fd.get('nome')} (${fd.get('email')}).\nAssunto: ${fd.get('assunto')}\nMensagem: ${fd.get('mensagem')}`;
+    window.open(form.dataset.wa + '&text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+<style>
+  .contatos-lista {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .contato-item {
+    display: grid;
+    gap: 4px;
+    padding: 22px 24px;
+  }
+  .tag-ch {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ciano-escuro);
+    font-weight: 700;
+  }
+  .contato-item strong {
+    font-size: 1.25rem;
+  }
+  .contato-item span:last-child {
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+  }
+  .form-contato {
+    display: grid;
+    gap: 14px;
+  }
+  .form-contato label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .form-contato input,
+  .form-contato select,
+  .form-contato textarea {
+    width: 100%;
+    border: 1.5px solid var(--borda);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 0.94rem;
+    background: var(--branco);
+  }
+  .form-contato input:focus,
+  .form-contato select:focus,
+  .form-contato textarea:focus {
+    outline: none;
+    border-color: var(--ciano);
+  }
+</style>

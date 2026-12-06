@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import TechnologyTabs from '../components/TechnologyTabs.astro';
+import SupportSection from '../components/SupportSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { HOSTING_PLANS, SITE } from '../data/site';
+
+const faqs = [
+  { q: 'O WordPress já vem instalado?', a: 'Sim! Pelo WordPress Manager no cPanel você instala o WordPress em 1 clique com SSL e LiteSpeed Cache já configurados.' },
+  { q: 'As licenças do WP Rocket e Elementor PRO são originais?', a: 'Sim, 100% originais e atualizadas. WP Rocket e LiteSpeed Cache vêm em todos os planos; Elementor PRO está incluso a partir do plano Intermediário.' },
+  { q: 'Vocês migram meu site WordPress de graça?', a: 'Sim! Nossa equipe migra arquivos, banco de dados e e-mails em até 24 horas sem tirar seu site do ar.' },
+];
+---
+
+<BaseLayout
+  title="Hospedagem WordPress com WP Rocket e Elementor PRO | Wide Host"
+  description="Hospedagem WordPress de alta performance no Brasil com SSD NVMe, LiteSpeed Enterprise, WP Rocket e Elementor PRO originais inclusos e migração grátis."
+  canonicalPath="/hospedagem-wordpress/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Hospedagem WordPress', url: '/hospedagem-wordpress/' },
+  ]}
+  faqs={faqs}
+  productSchema={{
+    name: 'Hospedagem WordPress Wide Host',
+    description: 'Hospedagem WordPress no Brasil com NVMe, LiteSpeed, WP Rocket e Elementor PRO inclusos.',
+    offers: HOSTING_PLANS.map((p) => ({ name: `Plano ${p.nome}`, price: p.mensal.raw, url: '/hospedagem-wordpress/#planos' })),
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Hospedagem WordPress</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Hospedagem WordPress no Brasil</span>
+          <h1>Seu WordPress rápido, com plugins premium inclusos.</h1>
+          <p class="lead">
+            Ambiente afinado para WordPress e WooCommerce com LiteSpeed Web Server, discos NVMe PCIe Gen 4, WP Rocket e Elementor PRO originais sem custo extra.
+          </p>
+          <div class="subhero-acoes">
+            <a href="#planos" class="botao botao-primario">Ver planos WordPress <span class="seta">→</span></a>
+            <a href={SITE.whatsappLink('Olá! Quero migrar meu site WordPress para a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="card-box destaque">
+          <span class="olho" style="color:var(--ciano);">Incluso no seu plano</span>
+          <h2 style="font-size:1.5rem;margin:12px 0 16px;">Economize mais de R$ 1.200/ano em licenças</h2>
+          <ul style="list-style:none;display:grid;gap:10px;font-size:.94rem;">
+            <li>✓ WP Rocket original em todos os planos</li>
+            <li>✓ LiteSpeed Cache a nível de servidor</li>
+            <li>✓ Elementor PRO a partir do Intermediário</li>
+            <li>✓ Staging e backups automáticos de 7 dias</li>
+            <li>✓ Otimização assistida pela equipe Wide Host</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingPlans
+    eyebrow="Planos WordPress"
+    heading="Escolha o plano ideal para o seu WordPress."
+    subtitle="Todos com servidores no Brasil, NVMe, LiteSpeed, SSL grátis e suporte humano."
+  />
+  <TechnologyTabs />
+  <SupportSection />
+  <FaqSection eyebrow="Dúvidas WordPress" heading="Perguntas frequentes sobre Hospedagem WordPress." items={faqs} />
+</BaseLayout>

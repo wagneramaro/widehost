@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { SITE, VPS_N8N_PLANS } from '../data/site';
+
+const faqs = [
+  { q: 'O n8n já vem instalado e com HTTPS?', a: 'Sim! Entregamos sua VPS com n8n pronto para uso, domínio apontado e certificado SSL automático.' },
+  { q: 'Posso rodar Evolution API, Typebot e bancos junto?', a: 'Sim! Você tem acesso root e Docker/Portainer prontos para subir outros containers conforme os recursos do plano.' },
+  { q: 'A VPS fica no Brasil?', a: 'Sim, em datacenter Tier III no Brasil com baixa latência para APIs de WhatsApp, CRMs e webhooks nacionais.' },
+];
+---
+
+<BaseLayout
+  title="VPS para n8n no Brasil com Automação Pré-instalada | Wide Host"
+  description="Servidor VPS no Brasil com n8n pré-instalado, SSL automático, Docker, NVMe e suporte humano para suas automações e agentes de IA rodarem 24/7."
+  canonicalPath="/vps-n8n/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'VPS para n8n', url: '/vps-n8n/' },
+  ]}
+  faqs={faqs}
+  productSchema={{
+    name: 'VPS para n8n Wide Host',
+    description: 'VPS NVMe no Brasil com n8n pré-instalado e SSL pronto para automações e agentes de IA.',
+    offers: VPS_N8N_PLANS.map((p) => ({
+      name: p.nome,
+      price: p.preco.replace(',', '.'),
+      url: '/vps-n8n/#planos-vps',
+    })),
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>VPS para n8n</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Automação &amp; Agentes de IA</span>
+          <h1>VPS para n8n pré-instalado e pronto para rodar.</h1>
+          <p class="lead">
+            Esqueça limites de execuções caros em dólar. Rode fluxos ilimitados no n8n em servidor VPS NVMe no Brasil, com SSL automático e preço fixo em real.
+          </p>
+          <div class="subhero-acoes">
+            <a href="#planos-vps" class="botao botao-primario">Ver planos VPS n8n <span class="seta">→</span></a>
+            <a href={SITE.whatsappLink('Olá! Quero contratar uma VPS para n8n na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Dimensionar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="card-box destaque" style="font-family:var(--fonte-mono);font-size:.86rem;line-height:1.9;">
+          <div>$ docker compose up -d n8n</div>
+          <div style="color:#4ade80;">✓ Container widehost-n8n running</div>
+          <div style="color:#4ade80;">✓ HTTPS ativo em n8n.suaempresa.com.br</div>
+          <div style="color:var(--ciano);">▸ Execuções ilimitadas · 24/7 no Brasil</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="planos-vps">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Planos VPS NVMe</span>
+        <h2 class="titulo-secao">Escolha a capacidade da sua VPS n8n.</h2>
+        <p class="sub-secao">Preço em real, sem fidelidade e com upgrade fácil quando suas automações crescerem.</p>
+      </div>
+
+      <div class="cards-3" data-revelar>
+        {VPS_N8N_PLANS.map((plan) => (
+          <article class:list={['card-box', { destaque: plan.destaque }]} style="display:flex;flex-direction:column;">
+            {plan.badge && <span style="font-size:.72rem;font-weight:800;color:var(--ciano);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">{plan.badge}</span>}
+            <h3 style="font-size:1.35rem;">{plan.nome}</h3>
+            <p style="margin:10px 0 20px;font-size:.92rem;opacity:.85;">{plan.descricao}</p>
+            <div style="font-size:2.3rem;font-weight:800;margin-bottom:20px;">
+              R$ {plan.preco}<span style="font-size:.9rem;font-weight:500;">/mês</span>
+            </div>
+            <ul style="list-style:none;display:grid;gap:10px;margin-bottom:26px;font-size:.92rem;flex:1;">
+              {plan.specs.map((s) => <li>✓ {s}</li>)}
+            </ul>
+            <a
+              href={SITE.whatsappLink(`Olá! Quero contratar o plano ${plan.nome} (R$ ${plan.preco}/mês) da Wide Host.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={['botao', plan.destaque ? 'botao-primario sobre-escuro' : 'botao-primario']}
+              style="width:100%;"
+            >
+              Contratar {plan.nome} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+  <FaqSection eyebrow="Dúvidas sobre VPS n8n" heading="Perguntas frequentes sobre VPS para n8n." items={faqs} />
+</BaseLayout>

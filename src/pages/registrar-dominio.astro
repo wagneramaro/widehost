@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+
+const tlds = [
+  { ext: '.com', preco: '94,90', desc: 'O endereço global mais reconhecido da internet.' },
+  { ext: '.com.br', preco: '59,90', desc: 'A escolha oficial de empresas e projetos no Brasil.' },
+  { ext: '.net', preco: '104,90', desc: 'Excelente alternativa para tecnologia e redes.' },
+  { ext: '.org', preco: '99,90', desc: 'Ideal para projetos, comunidades e instituições.' },
+  { ext: '.online', preco: '49,90', desc: 'Moderno e direto para lançamentos e negócios digitais.' },
+  { ext: '.store', preco: '59,90', desc: 'Perfeito para lojas virtuais e e-commerces.' },
+];
+---
+
+<BaseLayout
+  title="Registrar Domínio .com e .com.br | Wide Host"
+  description="Registre o domínio da sua empresa (.com por R$ 94,90/ano ou .com.br) com gestão de DNS simplificada e suporte humano da Wide Host."
+  canonicalPath="/registrar-dominio/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Registrar Domínio', url: '/registrar-dominio/' },
+  ]}
+  serviceSchema={{
+    name: 'Registro de Domínios Wide Host',
+    description: 'Registro e renovação de domínios .com, .com.br, .net e extensões especiais com DNS gerenciado.',
+    serviceType: 'Domain Registration',
+    priceRange: 'R$ 49,90 - R$ 104,90/ano',
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Registrar Domínio</span>
+      </nav>
+      <div style="max-width:740px;">
+        <span class="olho">Registro de Domínios</span>
+        <h1>Registre o domínio do seu negócio agora mesmo.</h1>
+        <p class="lead">
+          Garanta o endereço oficial da sua marca na internet com configuração de DNS assistida pela equipe Wide Host.
+        </p>
+
+        <form class="busca-dom" id="form-dominio" data-wa={SITE.whatsappBase}>
+          <label for="input-dom" class="sr-only">Digite o domínio desejado</label>
+          <input
+            id="input-dom"
+            type="text"
+            placeholder="Ex: suaempresa.com ou minhaloja.com.br"
+            required
+          />
+          <button type="submit" class="botao botao-primario">Verificar disponibilidade →</button>
+        </form>
+        <p style="margin-top:12px;font-size:.86rem;color:var(--texto-suave);">
+          Nossa equipe verifica na hora e já configura o DNS com SSL grátis no seu site.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Extensões populares</span>
+        <h2 class="titulo-secao">Preços transparentes em real, por ano.</h2>
+      </div>
+      <div class="cards-3" data-revelar>
+        {tlds.map((t) => (
+          <article class="card-box">
+            <strong style="font-size:1.75rem;color:var(--ciano-escuro);">{t.ext}</strong>
+            <div style="font-size:1.45rem;font-weight:800;margin:10px 0;">
+              R$ {t.preco}<span style="font-size:.85rem;font-weight:500;color:var(--texto-suave);">/ano</span>
+            </div>
+            <p style="color:var(--texto-suave);font-size:.9rem;margin-bottom:20px;">{t.desc}</p>
+            <a
+              href={SITE.whatsappLink(`Olá! Quero registrar um domínio ${t.ext} com a Wide Host.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="botao botao-contorno"
+              style="width:100%;"
+            >
+              Registrar {t.ext}
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('form-dominio')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const val = document.getElementById('input-dom')?.value?.trim();
+    if (!val) return;
+    const url = form.dataset.wa + '&text=' + encodeURIComponent(`Olá! Gostaria de verificar a disponibilidade e registrar o domínio "${val}" na Wide Host.`);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+<style>
+  .busca-dom {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: var(--sombra);
+  }
+  .busca-dom input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    background: transparent;
+  }
+  @media (max-width: 640px) {
+    .busca-dom {
+      flex-direction: column;
+    }
+    .busca-dom button {
+      width: 100%;
+    }
+  }
+</style>

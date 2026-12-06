@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Certificados SSL Gratuitos e Premium | Wide Host"
+  description="Proteja seu site com certificado SSL HTTPS gratuito (Let's Encrypt) em todos os planos ou SSL Comercial RapidSSL com instalação assistida pela Wide Host."
+  canonicalPath="/certificado-ssl/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Certificado SSL', url: '/certificado-ssl/' },
+  ]}
+  serviceSchema={{
+    name: 'Certificados SSL Wide Host',
+    description: 'Criptografia HTTPS com Let’s Encrypt gratuito automático e certificados comerciais RapidSSL.',
+    serviceType: 'SSL Certificate',
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Certificado SSL</span>
+      </nav>
+      <div style="max-width:740px;">
+        <span class="olho">Segurança HTTPS</span>
+        <h1>Proteja o seu site com Let's Encrypt ou SSL Comercial.</h1>
+        <p class="lead">
+          Cadeado de segurança no navegador, proteção de dados dos visitantes e melhor posicionamento no Google — ativado automaticamente na Wide Host.
+        </p>
+        <div class="subhero-acoes">
+          <a href="/#planos" class="botao botao-primario">Ver planos com SSL grátis →</a>
+          <a href={SITE.whatsappLink('Olá! Quero saber sobre Certificados SSL na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar com a equipe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cards-2" data-revelar>
+        <article class="card-box">
+          <span class="olho">Incluso na hospedagem</span>
+          <h2 style="font-size:1.55rem;margin:12px 0;">Let's Encrypt AutoSSL</h2>
+          <p style="color:var(--texto-suave);margin-bottom:20px;">
+            Emitido e renovado automaticamente em todos os planos de hospedagem da Wide Host, sem nenhum custo adicional.
+          </p>
+          <div style="font-size:2rem;font-weight:800;margin-bottom:20px;color:var(--ciano-escuro);">Grátis</div>
+          <ul style="list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:.93rem;">
+            <li>✓ Criptografia TLS 1.3 de 256 bits</li>
+            <li>✓ Renovação 100% automática</li>
+            <li>✓ Cadeado verde e HTTPS em todos os navegadores</li>
+            <li>✓ Favorece ranqueamento orgânico (SEO)</li>
+          </ul>
+          <a href="/#planos" class="botao botao-primario" style="width:100%;">Contratar hospedagem com SSL</a>
+        </article>
+
+        <article class="card-box destaque">
+          <span class="olho" style="color:var(--ciano);">Selo Comercial</span>
+          <h2 style="font-size:1.55rem;margin:12px 0;">SSL Comercial / RapidSSL</h2>
+          <p style="margin-bottom:20px;">
+            Indicado para lojas virtuais, sistemas corporativos e projetos que exigem garantia comercial e validação dedicada.
+          </p>
+          <div style="font-size:2rem;font-weight:800;margin-bottom:20px;">R$ 149,90<span style="font-size:.9rem;font-weight:500;">/ano</span></div>
+          <ul style="list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:.93rem;">
+            <li>✓ Emissão rápida com selo de site seguro</li>
+            <li>✓ Garantia comercial da autoridade certificadora</li>
+            <li>✓ Instalação e configuração feitas pela Wide Host</li>
+            <li>✓ Suporte técnico dedicado no WhatsApp</li>
+          </ul>
+          <a
+            href={SITE.whatsappLink('Olá! Quero contratar um Certificado SSL Comercial na Wide Host.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="botao botao-primario sobre-escuro"
+            style="width:100%;"
+          >
+            Solicitar SSL Comercial →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>

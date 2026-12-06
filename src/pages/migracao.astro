@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Migração de Hospedagem Grátis em 24h | Wide Host"
+  description="Migramos seu site, banco de dados e e-mails para a Wide Host gratuitamente em até 24 horas, sem tirar nada do ar. Você só aprova quando estiver tudo perfeito."
+  canonicalPath="/migracao/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Migração Grátis', url: '/migracao/' },
+  ]}
+  serviceSchema={{
+    name: 'Migração Assistida Gratuita Wide Host',
+    description: 'Transferência completa de sites WordPress, PHP, Node.js, bancos MySQL e contas de e-mail em até 24 horas sem downtime.',
+    serviceType: 'Website Migration',
+    priceRange: 'Grátis',
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Migração Grátis</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Migração Grátis · Zero Downtime</span>
+          <h1>Mude para a Wide Host sem dor de cabeça.</h1>
+          <p class="lead">
+            Nossa equipe cuida de cada etapa: arquivos, banco de dados, e-mails, SSL e otimização LiteSpeed. Seu site não sai do ar em nenhum segundo.
+          </p>
+          <div class="subhero-acoes">
+            <a href={SITE.whatsappLink('Olá! Quero agendar a migração gratuita do meu site para a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-primario">Solicitar migração grátis →</a>
+            <a href="#planos" class="botao botao-contorno">Escolher plano</a>
+          </div>
+        </div>
+        <div class="card-box destaque">
+          <span class="olho" style="color:var(--ciano);">Garantia Wide Host</span>
+          <h2 style="font-size:1.45rem;margin:12px 0 14px;">Concluída em até 24 horas</h2>
+          <ul style="list-style:none;display:grid;gap:10px;font-size:.94rem;">
+            <li>✓ Backup completo antes de qualquer alteração</li>
+            <li>✓ Link temporário para você conferir tudo</li>
+            <li>✓ Apontamento de DNS assistido sem queda</li>
+            <li>✓ Ativação de WP Rocket + LiteSpeed + SSL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="como-funciona" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Passo a passo</span>
+        <h2 class="titulo-secao">Como funciona a migração gratuita.</h2>
+      </div>
+      <div class="cards-3" data-revelar>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.4rem;">01</strong>
+          <h3 style="margin:10px 0 8px;">Você contrata e envia o acesso</h3>
+          <p style="color:var(--texto-suave);font-size:.93rem;">Escolha seu plano na Wide Host e informe no WhatsApp ou ticket os dados do painel atual.</p>
+        </article>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.4rem;">02</strong>
+          <h3 style="margin:10px 0 8px;">Nossa equipe migra tudo</h3>
+          <p style="color:var(--texto-suave);font-size:.93rem;">Transferimos arquivos, bancos de dados e contas de e-mail para os servidores NVMe no Brasil.</p>
+        </article>
+        <article class="card-box">
+          <strong style="color:var(--ciano-escuro);font-size:1.4rem;">03</strong>
+          <h3 style="margin:10px 0 8px;">Você testa e aprova</h3>
+          <p style="color:var(--texto-suave);font-size:.93rem;">Só apontamos o domínio quando você confirmar que está tudo funcionando e mais rápido.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <PricingPlans eyebrow="Planos com Migração Grátis" heading="Escolha o plano para receber o seu site." />
+  <SupportSection />
+</BaseLayout>

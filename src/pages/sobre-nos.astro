@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Sobre a Wide Host | Infraestrutura de Alta Performance no Brasil"
+  description="Conheça a Wide Host: servidores corporativos NVMe em datacenter Tier III no Brasil, foco absoluto em velocidade WordPress e Node.js e atendimento humano."
+  canonicalPath="/sobre-nos/"
+  pageType="AboutPage"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Sobre nós', url: '/sobre-nos/' },
+  ]}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Sobre nós</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Sobre a Wide Host</span>
+          <h1>Infraestrutura de ponta, servidores no Brasil e atendimento humano. Isso é a Wide Host.</h1>
+          <p class="lead">
+            Nascemos para resolver a maior frustração de quem tem site ou negócio digital no Brasil: hospedagens lentas, suporte robotizado e cobranças em dólar.
+          </p>
+          <div class="subhero-acoes">
+            <a href="/#planos" class="botao botao-primario">Conhecer os planos →</a>
+            <a href="/contato/" class="botao botao-contorno">Falar com a equipe</a>
+          </div>
+        </div>
+        <div>
+          <img
+            src="/img/datacenter-widehost.jpg"
+            alt="Infraestrutura Tier III da Wide Host no Brasil"
+            width="640"
+            height="360"
+            style="border-radius:24px;box-shadow:var(--sombra-forte);aspect-ratio:16/10;object-fit:cover;"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--gelo-2);">
+    <div class="container">
+      <div class="cards-3" data-revelar>
+        <article class="card-box">
+          <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">{SITE.sla}</strong>
+          <h2 style="font-size:1.15rem;margin:8px 0;">SLA Garantido</h2>
+          <p style="color:var(--texto-suave);font-size:.92rem;">Monitoramento contínuo 24/7 em datacenter Tier III no Brasil com redundância de energia e rede.</p>
+        </article>
+        <article class="card-box">
+          <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">&lt; 1s</strong>
+          <h2 style="font-size:1.15rem;margin:8px 0;">Foco em Velocidade</h2>
+          <p style="color:var(--texto-suave);font-size:.92rem;">Discos NVMe PCIe Gen 4, processadores AMD EPYC e LiteSpeed otimizados para Core Web Vitals.</p>
+        </article>
+        <article class="card-box">
+          <strong style="font-size:2.4rem;color:var(--ciano-escuro);display:block;">5,0 ★</strong>
+          <h2 style="font-size:1.15rem;margin:8px 0;">Atendimento de Verdade</h2>
+          <p style="color:var(--texto-suave);font-size:.92rem;">Sem robôs ou respostas prontas: nossa equipe técnica resolve junto com você no WhatsApp e e-mail.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportSection from '../components/SupportSection.astro';
+import { ALTO_TRAFEGO_PLANS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Hospedagem para Alto Tráfego e Lançamentos | Wide Host"
+  description="Servidores cloud dedicados no Brasil para lançamentos, páginas de vendas e sites de alto tráfego. Recursos isolados, LiteSpeed Enterprise e engenheiro de plantão."
+  canonicalPath="/hospedagem-alto-trafego/"
+  breadcrumbs={[
+    { name: 'Início', url: '/' },
+    { name: 'Alto Tráfego e Lançamentos', url: '/hospedagem-alto-trafego/' },
+  ]}
+  serviceSchema={{
+    name: 'Hospedagem para Alto Tráfego Wide Host',
+    description: 'Infraestrutura dedicada no Brasil para picos de tráfego, lançamentos digitais e lojas WooCommerce de alta demanda.',
+    serviceType: 'Cloud Hosting',
+    priceRange: 'R$ 249,90 - Sob consulta',
+  }}
+>
+  <section class="subhero">
+    <div class="aneis" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a> <span>/</span> <span>Alto Tráfego e Lançamentos</span>
+      </nav>
+      <div class="subhero-grid">
+        <div>
+          <span class="olho">Alto Tráfego &amp; Lançamentos</span>
+          <h1>Você solta o link. A página precisa abrir na hora.</h1>
+          <p class="lead">
+            Recursos 100% dedicados de CPU, RAM e NVMe no Brasil, com LiteSpeed Enterprise, Redis Object Cache e monitoramento ativo da equipe Wide Host durante o pico de acessos.
+          </p>
+          <div class="subhero-acoes">
+            <a href="#planos-cloud" class="botao botao-primario">Ver planos Cloud <span class="seta">→</span></a>
+            <a href={SITE.whatsappLink('Olá! Tenho um lançamento / projeto de alto tráfego e quero dimensionar o servidor com a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar com um especialista</a>
+          </div>
+        </div>
+        <div class="card-box destaque">
+          <span class="olho" style="color:var(--ciano);">Feito para converter</span>
+          <h2 style="font-size:1.5rem;margin:12px 0 14px;">Zero queda na hora H</h2>
+          <p style="font-size:.94rem;">
+            Cada clique pago no Meta Ads ou Google Ads custa caro. Nossa arquitetura garante abertura abaixo de 1s mesmo com milhares de pessoas entrando ao mesmo tempo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="planos-cloud">
+    <div class="container">
+      <div class="cabeca-secao centro" data-revelar>
+        <span class="olho">Servidores Dedicados &amp; Cloud</span>
+        <h2 class="titulo-secao">Planos gerenciados para alto tráfego.</h2>
+        <p class="sub-secao">Nossa equipe configura, otimiza e monitora o servidor junto com você.</p>
+      </div>
+
+      <div class="cards-3" data-revelar>
+        {ALTO_TRAFEGO_PLANS.map((plan) => (
+          <article class:list={['card-box', { destaque: plan.destaque }]} style="display:flex;flex-direction:column;">
+            {plan.badge && <span style="font-size:.72rem;font-weight:800;color:var(--ciano);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">{plan.badge}</span>}
+            <h3 style="font-size:1.35rem;">{plan.nome}</h3>
+            <p style="margin:10px 0 20px;font-size:.92rem;opacity:.85;">{plan.descricao}</p>
+            <div style="font-size:2.1rem;font-weight:800;margin-bottom:20px;">
+              {plan.preco === 'Sob consulta' ? plan.preco : <>R$ {plan.preco}<span style="font-size:.9rem;font-weight:500;">/mês</span></>}
+            </div>
+            <ul style="list-style:none;display:grid;gap:10px;margin-bottom:26px;font-size:.92rem;flex:1;">
+              {plan.specs.map((s) => <li>✓ {s}</li>)}
+            </ul>
+            <a
+              href={SITE.whatsappLink(`Olá! Tenho interesse no plano ${plan.nome} da Wide Host.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={['botao', plan.destaque ? 'botao-primario sobre-escuro' : 'botao-primario']}
+              style="width:100%;"
+            >
+              Solicitar {plan.nome} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportSection />
+</BaseLayout>
