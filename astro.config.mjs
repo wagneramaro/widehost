@@ -6,7 +6,7 @@ import keystatic from '@keystatic/astro';
 
 export default defineConfig({
   site: 'https://www.widehost.com.br',
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   compressHTML: true,
   output: 'static',
   adapter: node({
@@ -27,5 +27,10 @@ export default defineConfig({
   ],
   build: {
     inlineStylesheets: 'auto',
+  },
+  vite: {
+    optimizeDeps: {
+      exclude: ['@keystatic/astro', '@keystatic/astro/api'],
+    },
   },
 });
