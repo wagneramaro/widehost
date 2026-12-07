@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { HOME_CONTENT, SITE } from '../data/site';
 ---
 
 <section class="hero">
@@ -14,11 +14,11 @@ import { SITE } from '../data/site';
     <div class="conteudo">
       <div class="texto">
         <h1>
-          <span class="olho">Hospedagem no Brasil · Alta Performance</span>
+          <span class="olho">{HOME_CONTENT.heroEyebrow}</span>
           <span class="frase">
-            Hospedagem de <span class="tom">alta performance</span>, com suporte de
+            {HOME_CONTENT.heroTituloInicio}<span class="tom">{HOME_CONTENT.heroTituloDestaque}</span>{HOME_CONTENT.heroTituloMeio}
             <span class="sublinhado">
-              verdade.
+              {HOME_CONTENT.heroTituloSublinhado}
               <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M4 13 C 62 4, 154 3, 216 11" />
               </svg>
@@ -27,12 +27,12 @@ import { SITE } from '../data/site';
         </h1>
 
         <p class="sub">
-          Hospedagem DirectAdmin em servidor dedicado de 16 vCores em São Paulo (Ascenty SP3 / SP4 / Matrix), AlmaLinux 8/9, SSD, PHP 7.* e 8.*, backup diário e suporte humano.
+          {HOME_CONTENT.heroSubtitulo}
         </p>
 
         <div class="ctas">
           <a href="#planos" class="botao botao-primario">
-            Ver planos <span class="seta">→</span>
+            {HOME_CONTENT.heroCtaPrincipal} <span class="seta">→</span>
           </a>
           <a
             href={SITE.whatsappLink('Olá! Vim pelo site da Wide Host e quero ajuda para escolher um plano.')}
@@ -45,7 +45,7 @@ import { SITE } from '../data/site';
         </div>
 
         <p class="preco-base">
-          Planos a partir de <strong>R$ 14,95/mês</strong> (5 GB a 200 GB) · até 25% OFF · sem fidelidade
+          {HOME_CONTENT.heroPrecoBase}
         </p>
 
         <p class="prova">

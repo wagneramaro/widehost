@@ -3,11 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('migracao');
 ---
 
 <BaseLayout
-  title="Migração de Hospedagem Grátis em 24h | Wide Host"
-  description="Migramos seu site, banco de dados e e-mails para a Wide Host gratuitamente em até 24 horas, sem tirar nada do ar. Você só aprova quando estiver tudo perfeito."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/migracao/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -28,13 +31,13 @@ import { SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Migração Grátis · Zero Downtime</span>
-          <h1>Mude para a Wide Host sem dor de cabeça.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Nossa equipe cuida de cada etapa: arquivos, banco de dados, e-mails, SSL e otimização LiteSpeed. Seu site não sai do ar em nenhum segundo.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href={SITE.whatsappLink('Olá! Quero agendar a migração gratuita do meu site para a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-primario">Solicitar migração grátis →</a>
+            <a href={SITE.whatsappLink('Olá! Quero agendar a migração gratuita do meu site para a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-primario">{page.ctaTexto} →</a>
             <a href="#planos" class="botao botao-contorno">Escolher plano</a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 ---
-import { ALL_STORAGE_PLANS, FEATURED_PLANS, SERVER_SPECS, SITE } from '../data/site';
+import { ALL_STORAGE_PLANS, FEATURED_PLANS, PLANOS_META, SERVER_SPECS, SITE } from '../data/site';
 
 interface Props {
   eyebrow?: string;
@@ -8,9 +8,9 @@ interface Props {
 }
 
 const {
-  eyebrow = 'Planos de Hospedagem SSD no Brasil',
-  heading = 'Planos de hospedagem de 5 GB a 200 GB com até 25% OFF.',
-  subtitle = 'Preço transparente em real, servidor em São Paulo (Ascenty SP3/SP4/Matrix), painel DirectAdmin, backup diário e sem fidelidade.',
+  eyebrow = PLANOS_META.eyebrow,
+  heading = PLANOS_META.heading,
+  subtitle = PLANOS_META.subtitle,
 } = Astro.props;
 
 const plansJson = JSON.stringify(

@@ -1,0 +1,14 @@
+{
+  "cpu": "16 x vCores",
+  "datacenter": "São Paulo (Ascenty SP3 / SP4 / Matrix)",
+  "panel": "DirectAdmin",
+  "os": "AlmaLinux 8 ou AlmaLinux 9",
+  "disk": "300 GB SSD",
+  "ram": "16 GB RAM",
+  "link": "150 Mbps",
+  "managed": "Sim (100% gerenciado)",
+  "php": "PHP 7.* e 8.*",
+  "webServer": "Apache",
+  "database": "MySQL",
+  "backup": "Diário"
+}

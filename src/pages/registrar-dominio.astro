@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('registrar-dominio');
 
 const tlds = [
   { ext: '.com', preco: '94,90', desc: 'O endereço global mais reconhecido da internet.' },
@@ -14,8 +17,8 @@ const tlds = [
 ---
 
 <BaseLayout
-  title="Registrar Domínio .com e .com.br | Wide Host"
-  description="Registre o domínio da sua empresa (.com por R$ 94,90/ano ou .com.br) com gestão de DNS simplificada e suporte humano da Wide Host."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/registrar-dominio/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -35,10 +38,10 @@ const tlds = [
         <a href="/">Início</a> <span>/</span> <span>Registrar Domínio</span>
       </nav>
       <div style="max-width:740px;">
-        <span class="olho">Registro de Domínios</span>
-        <h1>Registre o domínio do seu negócio agora mesmo.</h1>
+        <span class="olho">{page.eyebrow}</span>
+        <h1>{page.h1}</h1>
         <p class="lead">
-          Garanta o endereço oficial da sua marca na internet com configuração de DNS assistida pela equipe Wide Host.
+          {page.lead}
         </p>
 
         <form class="busca-dom" id="form-dominio" data-wa={SITE.whatsappBase}>

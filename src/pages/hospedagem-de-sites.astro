@@ -4,11 +4,14 @@ import PricingPlans from '../components/PricingPlans.astro';
 import FeaturesAndComparison from '../components/FeaturesAndComparison.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { ALL_STORAGE_PLANS, SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('hospedagem-de-sites');
 ---
 
 <BaseLayout
-  title="Hospedagem de Sites SSD NVMe de Alta Performance | Wide Host"
-  description="Hospedagem de sites no Brasil com discos SSD NVMe PCIe Gen 4, painel cPanel em português, SSL grátis, e-mails profissionais e suporte humano."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/hospedagem-de-sites/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -28,13 +31,13 @@ import { ALL_STORAGE_PLANS, SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Hospedagem NVMe + cPanel</span>
-          <h1>Hospedagem de sites pronta para qualquer projeto.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            PHP, WordPress, HTML estático, Astro, Laravel ou aplicações Node.js — tudo rodando em servidores Dell NVMe no Brasil com cPanel em português.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="#planos" class="botao botao-primario">Escolher plano <span class="seta">→</span></a>
+            <a href="#planos" class="botao botao-primario">{page.ctaTexto} <span class="seta">→</span></a>
             <a href="/migracao/" class="botao botao-contorno">Migração grátis</a>
           </div>
         </div>

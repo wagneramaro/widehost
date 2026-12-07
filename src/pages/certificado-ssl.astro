@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('certificado-ssl');
 ---
 
 <BaseLayout
-  title="Certificados SSL Gratuitos e Premium | Wide Host"
-  description="Proteja seu site com certificado SSL HTTPS gratuito (Let's Encrypt) em todos os planos ou SSL Comercial RapidSSL com instalação assistida pela Wide Host."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/certificado-ssl/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -25,10 +28,10 @@ import { SITE } from '../data/site';
         <a href="/">Início</a> <span>/</span> <span>Certificado SSL</span>
       </nav>
       <div style="max-width:740px;">
-        <span class="olho">Segurança HTTPS</span>
-        <h1>Proteja o seu site com Let's Encrypt ou SSL Comercial.</h1>
+        <span class="olho">{page.eyebrow}</span>
+        <h1>{page.h1}</h1>
         <p class="lead">
-          Cadeado de segurança no navegador, proteção de dados dos visitantes e melhor posicionamento no Google — ativado automaticamente na Wide Host.
+          {page.lead}
         </p>
         <div class="subhero-acoes">
           <a href="/#planos" class="botao botao-primario">Ver planos com SSL grátis →</a>

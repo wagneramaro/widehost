@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('afiliados');
 ---
 
 <BaseLayout
-  title="Programa de Afiliados: 30% de Comissão Recorrente | Wide Host"
-  description="Indique a hospedagem de alta performance da Wide Host para seus clientes e audiência e receba 30% de comissão recorrente todos os meses."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/afiliados/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -21,10 +24,10 @@ import { SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Programa de Parceria Wide Host</span>
-          <h1>Indique uma vez. Receba todo mês.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Agências, desenvolvedores, gestores de tráfego e criadores de conteúdo ganham 30% de comissão recorrente enquanto o cliente indicado permanecer ativo na Wide Host.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
             <a

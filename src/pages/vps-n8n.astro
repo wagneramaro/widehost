@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { SITE, VPS_N8N_PLANS } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('vps-n8n');
 
 const faqs = [
   { q: 'O n8n já vem instalado e com HTTPS?', a: 'Sim! Entregamos sua VPS com n8n pronto para uso, domínio apontado e certificado SSL automático.' },
@@ -12,8 +15,8 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="VPS para n8n no Brasil com Automação Pré-instalada | Wide Host"
-  description="Servidor VPS no Brasil com n8n pré-instalado, SSL automático, Docker, NVMe e suporte humano para suas automações e agentes de IA rodarem 24/7."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/vps-n8n/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -38,13 +41,13 @@ const faqs = [
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Automação &amp; Agentes de IA</span>
-          <h1>VPS para n8n pré-instalado e pronto para rodar.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Esqueça limites de execuções caros em dólar. Rode fluxos ilimitados no n8n em servidor VPS NVMe no Brasil, com SSL automático e preço fixo em real.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="#planos-vps" class="botao botao-primario">Ver planos VPS n8n <span class="seta">→</span></a>
+            <a href="#planos-vps" class="botao botao-primario">{page.ctaTexto} <span class="seta">→</span></a>
             <a href={SITE.whatsappLink('Olá! Quero contratar uma VPS para n8n na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Dimensionar no WhatsApp</a>
           </div>
         </div>

@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('termos');
 ---
 
 <BaseLayout
-  title="Termos de Uso e Política de Privacidade | Wide Host"
-  description="Termos de uso, SLA, política de reembolso de 7 dias e privacidade LGPD dos serviços de hospedagem e cloud da Wide Host."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/termos/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -17,9 +20,9 @@ import { SITE } from '../data/site';
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Início</a> <span>/</span> <span>Termos de Uso</span>
       </nav>
-      <span class="olho">Documentos Legais</span>
-      <h1>Termos de Uso e Privacidade</h1>
-      <p class="lead">Transparência total sobre SLA, garantia de reembolso, uso aceitável e proteção de dados (LGPD).</p>
+      <span class="olho">{page.eyebrow}</span>
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.lead}</p>
     </div>
   </section>
 

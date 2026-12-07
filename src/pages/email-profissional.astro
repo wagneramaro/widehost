@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { EMAIL_PLANS, SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('email-profissional');
 ---
 
 <BaseLayout
-  title="E-mail Profissional @suaempresa.com.br | Wide Host"
-  description="Crie contas de e-mail profissional @suaempresa.com.br com alta entregabilidade, SPF/DKIM/DMARC configurados, antispam e suporte humano da Wide Host."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/email-profissional/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -29,10 +32,10 @@ import { EMAIL_PLANS, SITE } from '../data/site';
         <a href="/">Início</a> <span>/</span> <span>E-mail Profissional</span>
       </nav>
       <div style="max-width:740px;">
-        <span class="olho">E-mail Corporativo</span>
-        <h1>Seu e-mail com o nome da sua empresa.</h1>
+        <span class="olho">{page.eyebrow}</span>
+        <h1>{page.h1}</h1>
         <p class="lead">
-          Passe mais credibilidade em cada proposta e garanta que suas mensagens cheguem na caixa de entrada com SPF, DKIM e DMARC configurados pela nossa equipe.
+          {page.lead}
         </p>
         <div class="subhero-acoes">
           <a href="#planos-email" class="botao botao-primario">Ver planos de e-mail →</a>

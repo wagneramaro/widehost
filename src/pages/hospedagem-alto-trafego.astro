@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { ALTO_TRAFEGO_PLANS, SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('hospedagem-alto-trafego');
 ---
 
 <BaseLayout
-  title="Hospedagem para Alto Tráfego e Lançamentos | Wide Host"
-  description="Servidores cloud dedicados no Brasil para lançamentos, páginas de vendas e sites de alto tráfego. Recursos isolados, LiteSpeed Enterprise e engenheiro de plantão."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/hospedagem-alto-trafego/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -27,13 +30,13 @@ import { ALTO_TRAFEGO_PLANS, SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Alto Tráfego &amp; Lançamentos</span>
-          <h1>Você solta o link. A página precisa abrir na hora.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Recursos 100% dedicados de CPU, RAM e NVMe no Brasil, com LiteSpeed Enterprise, Redis Object Cache e monitoramento ativo da equipe Wide Host durante o pico de acessos.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="#planos-cloud" class="botao botao-primario">Ver planos Cloud <span class="seta">→</span></a>
+            <a href="#planos-cloud" class="botao botao-primario">{page.ctaTexto} <span class="seta">→</span></a>
             <a href={SITE.whatsappLink('Olá! Tenho um lançamento / projeto de alto tráfego e quero dimensionar o servidor com a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar com um especialista</a>
           </div>
         </div>

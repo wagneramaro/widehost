@@ -5,6 +5,9 @@ import TechnologyTabs from '../components/TechnologyTabs.astro';
 import SupportSection from '../components/SupportSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { ALL_STORAGE_PLANS, SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('hospedagem-wordpress');
 
 const faqs = [
   { q: 'O WordPress já vem instalado?', a: 'Sim! Pelo WordPress Manager no cPanel você instala o WordPress em 1 clique com SSL e LiteSpeed Cache já configurados.' },
@@ -14,8 +17,8 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Hospedagem WordPress com WP Rocket e Elementor PRO | Wide Host"
-  description="Hospedagem WordPress de alta performance no Brasil com SSD NVMe, LiteSpeed Enterprise, WP Rocket e Elementor PRO originais inclusos e migração grátis."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/hospedagem-wordpress/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -36,13 +39,13 @@ const faqs = [
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Hospedagem WordPress no Brasil</span>
-          <h1>Seu WordPress rápido, com plugins premium inclusos.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Ambiente afinado para WordPress e WooCommerce com LiteSpeed Web Server, discos NVMe PCIe Gen 4, WP Rocket e Elementor PRO originais sem custo extra.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="#planos" class="botao botao-primario">Ver planos WordPress <span class="seta">→</span></a>
+            <a href="#planos" class="botao botao-primario">{page.ctaTexto} <span class="seta">→</span></a>
             <a href={SITE.whatsappLink('Olá! Quero migrar meu site WordPress para a Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Falar no WhatsApp</a>
           </div>
         </div>

@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SERVER_SPECS, SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('sobre-nos');
 ---
 
 <BaseLayout
-  title="Sobre a Wide Host | Infraestrutura de Alta Performance no Brasil"
-  description="Conheça a Wide Host: servidores corporativos NVMe em datacenter Tier III no Brasil, foco absoluto em velocidade WordPress e Node.js e atendimento humano."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/sobre-nos/"
   pageType="AboutPage"
   breadcrumbs={[
@@ -22,13 +25,13 @@ import { SERVER_SPECS, SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Sobre a Wide Host</span>
-          <h1>Infraestrutura de ponta, servidores no Brasil e atendimento humano. Isso é a Wide Host.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Nascemos para resolver a maior frustração de quem tem site ou negócio digital no Brasil: hospedagens lentas, suporte robotizado e cobranças em dólar.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="/#planos" class="botao botao-primario">Conhecer os planos →</a>
+            <a href="/#planos" class="botao botao-primario">{page.ctaTexto} →</a>
             <a href="/contato/" class="botao botao-contorno">Falar com a equipe</a>
           </div>
         </div>

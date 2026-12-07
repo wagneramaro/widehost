@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('contato');
 ---
 
 <BaseLayout
-  title="Fale com a gente | Wide Host"
-  description="Entre em contato com a equipe da Wide Host via WhatsApp (32) 99916-0395 ou e-mail contato@widehost.com.br. Atendimento humano para hospedagem, migração e VPS."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/contato/"
   pageType="ContactPage"
   breadcrumbs={[
@@ -21,10 +24,10 @@ import { SITE } from '../data/site';
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Atendimento Humano</span>
-          <h1>Fale com a nossa equipe.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Dúvidas sobre planos, migração gratuita, VPS n8n ou projetos de alto tráfego? Fale direto com quem entende do seu site.
+            {page.lead}
           </p>
 
           <div class="contatos-lista">

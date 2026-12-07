@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import SupportSection from '../components/SupportSection.astro';
 import { SITE } from '../data/site';
+import { getSubpage } from '../lib/cms';
+
+const page = getSubpage('sites-com-ia');
 
 const caminhos = [
   {
@@ -24,8 +27,8 @@ const caminhos = [
 ---
 
 <BaseLayout
-  title="Hospedagem para Sites e Apps feitos com IA | Wide Host"
-  description="Criou seu site ou app no Claude, ChatGPT, Lovable, Bolt ou Cursor? Publique na Wide Host em servidores no Brasil com domínio próprio, SSL e preço em real."
+  title={page.seoTitle}
+  description={page.seoDescription}
   canonicalPath="/sites-com-ia/"
   breadcrumbs={[
     { name: 'Início', url: '/' },
@@ -46,13 +49,13 @@ const caminhos = [
       </nav>
       <div class="subhero-grid">
         <div>
-          <span class="olho">Claude · ChatGPT · Lovable · Node.js</span>
-          <h1>Criou com IA? Coloque no ar na Wide Host.</h1>
+          <span class="olho">{page.eyebrow}</span>
+          <h1>{page.h1}</h1>
           <p class="lead">
-            Tire seu projeto do preview e publique no seu domínio próprio com velocidade no Brasil, certificado SSL grátis, preço em real e suporte humano para ajudar no deploy.
+            {page.lead}
           </p>
           <div class="subhero-acoes">
-            <a href="#planos" class="botao botao-primario">Ver planos <span class="seta">→</span></a>
+            <a href="#planos" class="botao botao-primario">{page.ctaTexto} <span class="seta">→</span></a>
             <a href={SITE.whatsappLink('Olá! Criei um site/app com IA e quero publicar na Wide Host.')} target="_blank" rel="noopener noreferrer" class="botao botao-contorno">Pedir ajuda no deploy</a>
           </div>
         </div>

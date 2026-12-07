@@ -1,0 +1,77 @@
+{
+  "seoTitle": "Hospedagem de alta performance no Brasil a partir de R$ 14,95 | Wide Host",
+  "seoDescription": "Hospedagem SSD no Brasil em São Paulo (Ascenty SP3/SP4/Matrix) de 5 GB a 200 GB com até 25% OFF. Servidor dedicado 16 vCores, DirectAdmin, AlmaLinux 8/9, PHP 7.*/8.*, backup diário e suporte humano.",
+  "heroEyebrow": "Hospedagem no Brasil · Alta Performance",
+  "heroTituloInicio": "Hospedagem de ",
+  "heroTituloDestaque": "alta performance",
+  "heroTituloMeio": ", com suporte de ",
+  "heroTituloSublinhado": "verdade.",
+  "heroSubtitulo": "Hospedagem DirectAdmin em servidor dedicado de 16 vCores em São Paulo (Ascenty SP3 / SP4 / Matrix), AlmaLinux 8/9, SSD, PHP 7.* e 8.*, backup diário e suporte humano.",
+  "heroCtaPrincipal": "Ver planos",
+  "heroPrecoBase": "Planos a partir de R$ 14,95/mês (5 GB a 200 GB) · até 25% OFF · sem fidelidade",
+  "faqs": [
+    {
+      "q": "Vou ter suporte?",
+      "a": "Sim! Um de nossos maiores diferenciais é o suporte humano ao cliente. Nossa equipe técnica gerencia o servidor e ajuda na configuração, migração e otimização via WhatsApp (32) 99916-0395 e e-mail contato@widehost.com.br."
+    },
+    {
+      "q": "Qual o melhor plano para o meu site?",
+      "a": "Nossos planos escalam de 5 GB (R$ 14,95/mês) até 200 GB (R$ 448,50/mês) com descontos progressivos de até 25%. Você paga exatamente pelo espaço SSD que precisa e pode fazer upgrade a qualquer momento."
+    },
+    {
+      "q": "Quais as configurações do servidor dedicado da Wide Host?",
+      "a": "Operamos em servidor dedicado em São Paulo (Datacenter Ascenty SP3 / SP4 / Matrix) com 16 x vCores, 16 GB de memória RAM, 300 GB SSD, link de 150 Mbps, sistema operacional AlmaLinux 8 / AlmaLinux 9, painel DirectAdmin, Apache, MySQL, PHP 7.* e 8.* e backup diário."
+    },
+    {
+      "q": "Qual painel de controle é utilizado?",
+      "a": "Utilizamos o DirectAdmin, um painel moderno, ultraleve e em português para gerenciar arquivos, bancos MySQL, versões de PHP (7.* e 8.*), certificados SSL e contas de e-mail com muito menos consumo de recursos."
+    },
+    {
+      "q": "Os backups são feitos todos os dias?",
+      "a": "Sim! Todos os planos contam com backup diário automático diretamente na nossa infraestrutura em São Paulo, garantindo segurança para seus arquivos, bancos MySQL e e-mails."
+    },
+    {
+      "q": "Quais versões de PHP e banco de dados estão disponíveis?",
+      "a": "Suportamos múltiplas versões do PHP (7.* e 8.*), servidor web Apache otimizado e bancos de dados MySQL, prontos para WordPress, lojas virtuais, sistemas sob medida e aplicações modernas."
+    },
+    {
+      "q": "A migração do meu site é grátis?",
+      "a": "Sim. Nossa equipe realiza a migração completa de arquivos, banco de dados MySQL e e-mails em até 24 horas, sem custo e sem tirar o seu site do ar. O domínio só é apontado depois que você aprovar."
+    },
+    {
+      "q": "Posso cancelar se não gostar?",
+      "a": "Pode! Não exigimos fidelidade e oferecemos 7 dias de garantia incondicional com reembolso integral. O pagamento pode ser feito via Pix, cartão de crédito ou boleto."
+    },
+    {
+      "q": "Como funciona o desconto progressivo dos planos?",
+      "a": "Quanto maior o espaço contratado, maior o desconto automático: 10% OFF em 20 GB e 25 GB, 15% OFF em 50 GB, 60 GB e 80 GB, 20% OFF em 100 GB e 25% OFF em 150 GB e 200 GB."
+    },
+    {
+      "q": "E se o meu site crescer?",
+      "a": "Você pode subir de faixa (por exemplo, de 10 GB para 20 GB, 50 GB ou 100 GB) sem perder dados e sem tirar o site do ar — é só pedir no WhatsApp."
+    }
+  ],
+  "depoimentos": [
+    {
+      "initials": "HJ",
+      "name": "Hellen Joseph Santos",
+      "time": "uma semana atrás",
+      "role": "Empreendedora Digital",
+      "text": "Muito boa, adorei o atendimento, todas as minhas dúvidas foram solucionadas rapidamente e a equipe me ajudou em tudo. Super indico a Wide Host!"
+    },
+    {
+      "initials": "RC",
+      "name": "Rafael Costa",
+      "time": "duas semanas atrás",
+      "role": "Gestor de Tráfego",
+      "text": "Migramos nossas páginas para o servidor em São Paulo da Wide Host e a diferença de velocidade foi imediata. O painel DirectAdmin é super rápido e o suporte resolve na hora."
+    },
+    {
+      "initials": "AM",
+      "name": "Amanda Mendes",
+      "time": "um mês atrás",
+      "role": "Agência Web & WordPress",
+      "text": "Começamos no plano de 20 GB e já escalamos para 100 GB com 20% de desconto. Ter backup diário, PHP 8 e atendimento humano no WhatsApp faz toda diferença."
+    }
+  ]
+}

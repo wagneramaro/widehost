@@ -5,9 +5,9 @@ import { SITE } from '../data/site';
 <div class="aviso" data-aviso>
   <p>
     <span class="tag">Grátis</span>
-    <span class="longo">Migramos seu site para a Wide Host em até 24 horas, sem tirar nada do ar.</span>
-    <span class="curto">Migração grátis em até 24 horas</span>
-    <a href="/migracao/">Quero migrar →</a>
+    <span class="longo">{SITE.avisoTextoLongo}</span>
+    <span class="curto">{SITE.avisoTextoCurto}</span>
+    <a href={SITE.avisoLink}>{SITE.avisoCta}</a>
   </p>
   <button type="button" data-fechar-aviso aria-label="Fechar aviso">×</button>
 </div>

@@ -9,12 +9,12 @@ import MigrationAndAI from '../components/MigrationAndAI.astro';
 import SupportSection from '../components/SupportSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import PlanQuizCta from '../components/PlanQuizCta.astro';
-import { ALL_STORAGE_PLANS, HOME_FAQS } from '../data/site';
+import { ALL_STORAGE_PLANS, HOME_CONTENT, HOME_FAQS } from '../data/site';
 ---
 
 <BaseLayout
-  title="Hospedagem de alta performance no Brasil a partir de R$ 14,95 | Wide Host"
-  description="Hospedagem SSD no Brasil em São Paulo (Ascenty SP3/SP4/Matrix) de 5 GB a 200 GB com até 25% OFF. Servidor dedicado 16 vCores, DirectAdmin, AlmaLinux 8/9, PHP 7.*/8.*, backup diário e suporte humano."
+  title={HOME_CONTENT.seoTitle}
+  description={HOME_CONTENT.seoDescription}
   canonicalPath="/"
   faqs={HOME_FAQS}
   productSchema={{
